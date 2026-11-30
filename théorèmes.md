@@ -1404,17 +1404,6 @@ Soit $A$ un anneau commutatif. Alors $A$ est un corps ssi les seuls idéaux de $
 
 ---
 
-## Caractérisation d'un élément irréductible dans un anneau principal
-
-Soit $A$ un anneau principal. Soit $p \in A \setminus \{0\}$.
-Les assertions suivantes sont équivalentes :
-
-1. $p$ est irréductible.
-2. L'idéal $(p)$ est premier.
-3. L'idéal $(p)$ est maximal.
-
----
-
 ## Caractérisation de l'égalité des idéaux engendrés par deux éléments
 
 Soit $A$ un anneau commutatif intègre, $a, b \in A$.
@@ -1493,15 +1482,7 @@ Soit $n \ge 1$ et $k \in \mathbb{Z}$. On note $\bar{k}$ la classe de $k$ dans $\
 
 ---
 
-## Idéal principal / Anneau principal
-
-Un idéal $I$ d'un anneau $A$ est dit **principal** s'il existe un élément $a \in A$ tel que $I = (a) = \{ax : x \in A\}$.
-
-Un anneau unitaire commutatif intègre $A$ est dit **principal** si tout idéal de $A$ est principal.
-
----
-
-## Idéal, premier, maximal, caractérisations et propriétés
+## Idéal
 
 Soit $A$ un anneau commutatif. Une partie $I$ est un **idéal** de $A$ si :
 
@@ -1511,18 +1492,11 @@ $(ii)$ $\forall a \in A, \forall x \in I, ax \in I$.
 
 ---
 
-**Idéal premier** : Un idéal $I$ de $A$ est **premier** ssi $A/I$ est un anneau **intègre**
+## Idéal principal / Anneau principal
 
-$\iff I \neq A$ et : $\forall a, b \in A, ab \in I \implies a \in I \text{ ou } b \in I$.
+Un idéal $I$ d'un anneau $A$ est dit **principal** s'il existe un élément $a \in A$ tel que $I = (a) = \{ax : x \in A\}$.
 
-**Idéal maximal** : Un idéal $I$ de $A$ est **maximal** si $A/I$ est un **corps**
-
-$\iff I \neq A$ et les seuls idéaux contenant $I$ sont $I$ et $A$.
-
-_Propriétés_ :
-
-- Si $A$ est intègre, pour $p \in A \setminus \{0\}$, si $(p)$ est premier, alors $p$ est irréductible.
-- Tout idéal maximal est premier.
+Un anneau unitaire commutatif intègre $A$ est dit **principal** si tout idéal de $A$ est principal.
 
 ---
 
@@ -1653,6 +1627,43 @@ $I \subseteq \ker f$ $\iff$ $\exists!$ morphisme d'anneaux $\bar{f} : A/I \to B$
 
 En particulier, si $I = \ker f$, alors $\bar{f}$ induit un **isomorphisme** :
 $$A/\ker f \simeq \text{Im } f$$
+
+---
+
+## Élément irréductible, Idéal premier, maximal et propriétés
+
+Soit $A$ un anneau commutatif unitaire. Soit $p \in A \setminus \{0\}$, $I$ un idéal de $A$.
+
+1. $p$ est **irréductible** si $p \notin A^\times$ et si $p = ab$ avec $a, b \in A$, alors $a \in A^\times$ ou $b \in A^\times$.
+2. $I$ est **premier** si $A/I$ est un anneau intègre.
+3. $I$ est **maximal** si $A/I$ est un corps.
+
+De plus, on a les caractérisations suivantes :
+1. $I$ est **premier** si et seulement si $I \neq A$ et : $\forall a, b \in A, ab \in I \implies a \in I$ ou $b \in I$.
+2. $I$ est **maximal** si et seulement si $I \neq A$ et les seuls idéaux contenant $I$ sont $I$ et $A$.
+
+_Propriétés_ :
+
+- Tout idéal maximal est premier.
+- Si $A$ est intègre, pour $p \in A \setminus \{0\}$, si $(p)$ est premier, alors $p$ est irréductible.
+- Si $A$ est principal, pour $p \in A \setminus \{0\}$, les trois propositions suivantes sont équivalentes :
+  - $p$ est irréductible
+  - $(p)$ est premier
+  - $(p)$ est maximal.
+
+<details>
+<summary>Contre-exemples d'élément p irréductible mais (p) non premier</summary>
+
+---
+
+### Exemple 1 : $A = \mathbb{Z}[i\sqrt{5}]$, $p = 1 + i\sqrt{5}$ ou $2$.
+En effet, $1 + i\sqrt{5}$ est irréductible mais $(1 + i\sqrt{5})$ n'est pas premier car $2 \cdot 3 = 6 = (1 + i\sqrt{5})(1 - i\sqrt{5})$ mais $2, 3 \notin (p)$.<br>
+Ou alors, $2$ est irréductible mais $(2)$ n'est pas premier car $2 \cdot 3 = 6 = (1 + i\sqrt{5})(1 - i\sqrt{5})$ mais $(1+i\sqrt{5}), (1-i\sqrt{5}) \notin (2)$.
+
+### Exemple 2 : $A = \mathbb{Z}[X^2, X^3]$, $p = X^2$.
+En effet, $X^2$ est irréductible mais $(X^2)$ n'est pas premier car $X^3 \cdot X^3 = X^6 = X^2 \cdot X^4$ mais $X^3 \notin (X^2)$.
+
+</details>
 
 ---
 
