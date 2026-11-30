@@ -21,14 +21,15 @@ On suppose que la famille est sommable, c'est-à-dire que l'une des sommes itér
 $$\sum\limits_{n=0}^{\infty} \sum\limits_{p=0}^{\infty} |a_{n,p}| < +\infty$$
 Alors les sommes itérées convergent absolument et on a l'égalité :
 $$\sum\limits_{n=0}^{\infty} \sum\limits_{p=0}^{\infty} a_{n,p} = \sum\limits_{p=0}^{\infty} \sum\limits_{n=0}^{\infty} a_{n,p}$$"
-6,Théorème de sommation L1,Intégration sur un intervalle quelconque,"Soit $\sum f_n$ une série de fonctions de $\mathcal{C}_{m}(I, \mathbb{C})$.
+6,Théorème de sommation $\mathcal{L}^1$,Intégration de Lebesgue,"Soit $\sum f_n$ une série de fonctions mesurables de $(E, \mathcal{A}, \mu)$ dans $\mathbb{C}$.
 Supposons que :
 
-1. $\sum f_n$ converge simplement vers $S \in \mathcal{C}_{m}(I, \mathbb{C})$.
-2. Chaque $f_n$ est intégrable sur $I$.
-3. $\sum\limits_{n=0}^{\infty} \int_I |f_n| < +\infty$.
-   Alors $S$ est intégrable sur $I$ et :
-   $$\int_I \left( \sum_{n=0}^{\infty} f_n(t) \right) dt = \sum\limits_{n=0}^{\infty} \int_I f_n(t) dt$$"
+1. $\sum\limits_{n=0}^{\infty} \int_E |f_n| d\mu < +\infty$.
+
+Alors 
+1. Les $f_n$ sont intégrables sur $E$
+2. $\sum f_n$ converge absolument en tout point de $E$ et donc simplement vers une fonction $S \in \mathcal{L}^1(E)$
+3. $\int_E \left( \sum_{n=0}^{\infty} f_n(x) \right) d\mu = \sum\limits_{n=0}^{\infty} \int_E f_n(x) d\mu$"
 7,Théorème de continuité d'une intégrale à paramètre,Intégration sur un intervalle quelconque,"Soit $X\subset E$ un espace vectoriel normé de dimension finie et $I$ un intervalle de $\mathbb{R}$. Soit $f : X \times I \to \mathbb{C}$ telle que :
 
 1. Pour tout $x \in X$, la fonction $t \mapsto f(x, t)$ est continue par morceaux sur $I$.
@@ -69,7 +70,7 @@ Autrement dit, la fonction taux d'accroissement $T_f : (x, y) \mapsto \frac{f(y)
 2. Sinon, $\lim_{x \to b^-} f(x) = +\infty$.
 
 De même pour la limite en $a^+$."
-15,Théorème du point fixe de Banach,Analyse réelle,"Soit $(E, d)$ un espace métrique complet non vide. Soit $f : E \to E$ une application contractante, c'est-à-dire qu'il existe $k \in [0, 1[$ tel que :
+15,Théorème du point fixe de Banach-Picard,Analyse réelle,"Soit $(E, d)$ un espace métrique complet non vide. Soit $f : E \to E$ une application contractante, c'est-à-dire qu'il existe $k \in [0, 1[$ tel que :
 $$\forall x, y \in E, d(f(x), f(y)) \le k d(x, y)$$
 Alors :
 
@@ -2086,3 +2087,54 @@ u \wedge v = \left(
 $$
 
 $(u,v)$ forme une famille libre si et seulement si $u \wedge v \neq 0$, c'est-à-dire si et seulement si une coordonnée de $u \wedge v$ est non nulle, qui sont les mineurs d'ordre 2 de la matrice formée par $u$ et $v$."
+"309","Corps de rupture","Corps","Soit $K$ un corps et $P \in K[X]$ un polynôme unitaire irréductible de degré $n \geq 1$.
+
+Alors $K[X]/(P)$ est un corps de rupture de $P$ sur $K$, et on a $[K[X]/(P) : K] = n$.
+
+En effet, si $x$ est l'image de $X$ dans $K[X]/(P)$, alors $P(x) = 0$ et $\{1, x, \dots, x^{n-1}\}$ est une base de $K[X]/(P)$ sur $K$."
+"310","Élément et extension algébrique ou transcendante","Corps","Soit $K$ un corps et $L$ une extension de $K$. Un élément $x \in L$ est dit **algébrique** sur $K$ s'il existe un polynôme non nul $P \in K[X]$ tel que $P(x) = 0$. Sinon, on dit que $x$ est **transcendant** sur $K$.
+
+L'extension $L/K$ est dite **algébrique** si tout élément de $L$ est algébrique sur $K$. Sinon, on dit que l'extension est **transcendante**.
+
+Si $x \in L$ est algébrique sur $K$, alors il existe un polynôme unitaire irréductible $P \in K[X]$ tel que $P(x) = 0$. On dit que $P$ est le **polynôme minimal** de $x$ sur $K$. Il est unique et son degré est égal à $[K(x) : K]$. L'ensemble des polynômes de $K[X]$ annulant $x$ est l'idéal $(P)$."
+"311","Procédé de calcul du polynôme minimal d'un élément algébrique","Corps","Soit $K$ un corps et $L$ une extension finie de $K$. Soit $\beta \in L$ un élément algébrique sur $K$. Notons $\mathcal{P}_{L/K,\beta}$ le polynôme minimal de $\beta$ sur $K$, de degré $r = [K(\beta) : K] \geq 1$.
+
+On considère l'endomorphisme $M_\beta \in \mathcal{L}_K(L)$ suivant :
+$$
+M_\beta : x \mapsto \beta x
+$$
+
+On a alors :
+$$
+\chi_{L/K,\beta} := \det(X \cdot \text{id}_L - M_\beta) = \mathcal{P}_{L/K,\beta}^{r}
+$$
+
+On définit la norme et la trace de $\beta$ sur $K$ par :
+$$
+\operatorname{N}_{L/K}(\beta) := \det(M_\beta)
+\quad \text{et} \quad
+\operatorname{Tr}_{L/K}(\beta) := \text{tr}(M_\beta)
+$$
+
+Si $\mathcal{P}_{L/K,\beta}$ est de degré $r$ et qu'on connaît ses $r$ racines $\alpha_1, \dots, \alpha_r$, alors :
+$$
+\operatorname{N}_{L/K}(\beta) = (\prod_{i=1}^r \alpha_i)^{r}
+\quad \text{et} \quad
+\operatorname{Tr}_{L/K}(\beta) = r \sum_{i=1}^r \alpha_i
+$$"
+"312","Extension de corps de type fini","Corps","Soit $L/K$ une extension de corps. On dit que $L/K$ est de **type fini** s'il existe un nombre fini d'éléments $\alpha_1, \dots, \alpha_n \in L$ tels que $L = K(\alpha_1, \dots, \alpha_n)$."
+"313","Caractérisation des extensions algébriques de type fini","Corps","Soit $L/K$ une extension de corps. Alors les conditions suivantes sont équivalentes :
+
+1. $L/K$ est algébrique et de type fini.
+2. $L/K$ est finie, c'est-à-dire que $[L : K] < \infty$."
+"314","Sous-anneau d'une extension de corps algébrique contenant le corps de base","Corps","Soit $L/K$ une extension de corps algébrique et $A$ un sous-anneau de $L$ contenant $K$.
+
+$A$ est un corps."
+"315","Téléscopie de l'algébricité","Corps","Soit $L/K$ une extension de corps et $M/L$ une extension de corps. Si $M/L$ et $L/K$ sont algébriques, alors $M/K$ est algébrique."
+"316","Corps algébriquement clos","Corps","Un corps $K$ est dit **algébriquement clos** si tout polynôme non constant $P \in K[X]$ admet une racine dans $K$."
+"317","Clôture algébrique","Corps","Une extension de corps $L/K$ est une **clôture algébrique** de $K$ si $L$ est algébriquement clos et si $L/K$ est algébrique."
+"318","Corps de décomposition","Corps","Le corps de décomposition d'un polynôme $P \in K[X]$ est la plus petite (pour l'inclusion) extension de corps $L/K$ telle que $P$ est scindé sur $L$.
+
+Tout polynôme $P \in K[X]$ admet un corps de décomposition $K_P$, et $[K_P : K] \leq \deg(P)!$
+
+De plus, ce corps est unique à isomorphisme de $K$-algèbre près."

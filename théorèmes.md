@@ -1288,7 +1288,7 @@ Autrement dit, l'image d'un intervalle par une fonction continue est un interval
 
 ---
 
-## Théorème du point fixe de Banach
+## Théorème du point fixe de Banach-Picard
 
 Soit $(E, d)$ un espace métrique complet non vide. Soit $f : E \to E$ une application contractante, c'est-à-dire qu'il existe $k \in [0, 1[$ tel que :
 $$\forall x, y \in E, d(f(x), f(y)) \le k d(x, y)$$
@@ -1674,6 +1674,15 @@ Un élément $x \in A$ est **inversible** s'il existe $y \in A$ tel que $xy = yx
 
 # Corps
 
+## Caractérisation des extensions algébriques de type fini
+
+Soit $L/K$ une extension de corps. Alors les conditions suivantes sont équivalentes :
+
+1. $L/K$ est algébrique et de type fini.
+2. $L/K$ est finie, c'est-à-dire que $[L : K] < \infty$.
+
+---
+
 ## Caractéristique d'un corps
 
 Soit $K$ un corps. La caractéristique de $K$ est le plus petit entier $n \in \mathbb{N}$ tel que $n \cdot 1 = 0$ dans $K$, si un tel entier existe, et $0$ sinon.
@@ -1684,11 +1693,43 @@ Si $n \geq 1$, alors $n \geq 2$ car $\varphi(1) = 1_{K} \neq 0_{K}$, et $Z/n\mat
 
 ---
 
+## Clôture algébrique
+
+Une extension de corps $L/K$ est une **clôture algébrique** de $K$ si $L$ est algébriquement clos et si $L/K$ est algébrique.
+
+---
+
 ## Corps
 
 Soit $A$ un anneau commutatif intègre unitaire. A est un corps si et seulement si $A^\times = A \setminus \{0\}$.
 
 En particulier, il est intègre donc différent de $\{0\}$, ce qui impose $1 \neq 0$.
+
+---
+
+## Corps algébriquement clos
+
+Un corps $K$ est dit **algébriquement clos** si tout polynôme non constant $P \in K[X]$ admet une racine dans $K$.
+
+---
+
+## Corps de décomposition
+
+Le corps de décomposition d'un polynôme $P \in K[X]$ est la plus petite (pour l'inclusion) extension de corps $L/K$ telle que $P$ est scindé sur $L$.
+
+Tout polynôme $P \in K[X]$ admet un corps de décomposition $K_P$, et $[K_P : K] \leq \deg(P)!$
+
+De plus, ce corps est unique à isomorphisme de $K$-algèbre près.
+
+---
+
+## Corps de rupture
+
+Soit $K$ un corps et $P \in K[X]$ un polynôme unitaire irréductible de degré $n \geq 1$.
+
+Alors $K[X]/(P)$ est un corps de rupture de $P$ sur $K$, et on a $[K[X]/(P) : K] = n$.
+
+En effet, si $x$ est l'image de $X$ dans $K[X]/(P)$, alors $P(x) = 0$ et $\{1, x, \dots, x^{n-1}\}$ est une base de $K[X]/(P)$ sur $K$.
 
 ---
 
@@ -1713,6 +1754,12 @@ Si $[L : K] < +\infty$, on parle d'extension finie et si $[L : K] = +\infty$, on
 
 ---
 
+## Extension de corps de type fini
+
+Soit $L/K$ une extension de corps. On dit que $L/K$ est de **type fini** s'il existe un nombre fini d'éléments $\alpha_1, \dots, \alpha_n \in L$ tels que $L = K(\alpha_1, \dots, \alpha_n)$.
+
+---
+
 ## Morphisme de Frobenius
 
 Soit $K$ un corps de caractéristique $p > 0$. Le morphisme de Frobenius est le morphisme d'anneaux $\text{Frob} : K \to K$ défini par $\text{Frob}(x) = x^p$.
@@ -1726,6 +1773,44 @@ Ce morphisme est injectif, car si $x^p = 0$, alors $x = 0$. S'il est surjectif, 
 Soit $K$ et $L$ deux corps. Un morphisme de corps est un morphisme d'anneaux $f : K \to L$.
 
 Un tel morphisme est injectif, car si $f(x) = 0$ pour un certain $x \in K$, alors $f(x)$ n'est pas inversible dans $L$, donc $x$ n'est pas inversible dans $K$, ce qui implique que $x = 0$.
+
+---
+
+## Procédé de calcul du polynôme minimal d'un élément algébrique
+
+Soit $K$ un corps et $L$ une extension finie de $K$. Soit $\beta \in L$ un élément algébrique sur $K$. Notons $\mathcal{P}_{L/K,\beta}$ le polynôme minimal de $\beta$ sur $K$, de degré $r = [K(\beta) : K] \geq 1$.
+
+On considère l'endomorphisme $M_\beta \in \mathcal{L}_K(L)$ suivant :
+$$
+M_\beta : x \mapsto \beta x
+$$
+
+On a alors :
+$$
+\chi_{L/K,\beta} := \det(X \cdot \text{id}_L - M_\beta) = \mathcal{P}_{L/K,\beta}^{r}
+$$
+
+On définit la norme et la trace de $\beta$ sur $K$ par :
+$$
+\operatorname{N}_{L/K}(\beta) := \det(M_\beta)
+\quad \text{et} \quad
+\operatorname{Tr}_{L/K}(\beta) := \text{tr}(M_\beta)
+$$
+
+Si $\mathcal{P}_{L/K,\beta}$ est de degré $r$ et qu'on connaît ses $r$ racines $\alpha_1, \dots, \alpha_r$, alors :
+$$
+\operatorname{N}_{L/K}(\beta) = (\prod_{i=1}^r \alpha_i)^{r}
+\quad \text{et} \quad
+\operatorname{Tr}_{L/K}(\beta) = r \sum_{i=1}^r \alpha_i
+$$
+
+---
+
+## Sous-anneau d'une extension de corps algébrique contenant le corps de base
+
+Soit $L/K$ une extension de corps algébrique et $A$ un sous-anneau de $L$ contenant $K$.
+
+$A$ est un corps.
 
 ---
 
@@ -1750,6 +1835,22 @@ Dans $\mathbb{N} \cup \{+\infty\}$, on a :
 $$
 [M : K] = [M : L] [L : K].
 $$
+
+---
+
+## Téléscopie de l'algébricité
+
+Soit $L/K$ une extension de corps et $M/L$ une extension de corps. Si $M/L$ et $L/K$ sont algébriques, alors $M/K$ est algébrique.
+
+---
+
+## Élément et extension algébrique ou transcendante
+
+Soit $K$ un corps et $L$ une extension de $K$. Un élément $x \in L$ est dit **algébrique** sur $K$ s'il existe un polynôme non nul $P \in K[X]$ tel que $P(x) = 0$. Sinon, on dit que $x$ est **transcendant** sur $K$.
+
+L'extension $L/K$ est dite **algébrique** si tout élément de $L$ est algébrique sur $K$. Sinon, on dit que l'extension est **transcendante**.
+
+Si $x \in L$ est algébrique sur $K$, alors il existe un polynôme unitaire irréductible $P \in K[X]$ tel que $P(x) = 0$. On dit que $P$ est le **polynôme minimal** de $x$ sur $K$. Il est unique et son degré est égal à $[K(x) : K]$. L'ensemble des polynômes de $K[X]$ annulant $x$ est l'idéal $(P)$.
 
 ---
 
@@ -2761,6 +2862,20 @@ $$
 
 ---
 
+## Théorème de sommation $\mathcal{L}^1$
+
+Soit $\sum f_n$ une série de fonctions mesurables de $(E, \mathcal{A}, \mu)$ dans $\mathbb{C}$.
+Supposons que :
+
+1. $\sum\limits_{n=0}^{\infty} \int_E |f_n| d\mu < +\infty$.
+
+Alors 
+1. Les $f_n$ sont intégrables sur $E$
+2. $\sum f_n$ converge absolument en tout point de $E$ et donc simplement vers une fonction $S \in \mathcal{L}^1(E)$
+3. $\int_E \left( \sum_{n=0}^{\infty} f_n(x) \right) d\mu = \sum\limits_{n=0}^{\infty} \int_E f_n(x) d\mu$
+
+---
+
 ## Trace d'une classe de parties de E sur une partie X de E
 
 Soit $\mathcal{C}$ une classe de parties de $E$ et $X \subset E$. La trace de $\mathcal{C}$ sur $X$ est la classe de parties de $X$ définie par :
@@ -2854,19 +2969,6 @@ Soit $X$ et $I$ deux intervalles de $\mathbb{R}$. Soit $f : X \times I \to \math
 
 Alors $F : x \mapsto \int_I f(x, t) dt$ est de classe $\mathcal{C}^1$ sur $X$ et :
 $$F'(x) = \int_I \frac{\partial f}{\partial x}(x, t) dt$$
-
----
-
-## Théorème de sommation L1
-
-Soit $\sum f_n$ une série de fonctions de $\mathcal{C}_{m}(I, \mathbb{C})$.
-Supposons que :
-
-1. $\sum f_n$ converge simplement vers $S \in \mathcal{C}_{m}(I, \mathbb{C})$.
-2. Chaque $f_n$ est intégrable sur $I$.
-3. $\sum\limits_{n=0}^{\infty} \int_I |f_n| < +\infty$.
-   Alors $S$ est intégrable sur $I$ et :
-   $$\int_I \left( \sum_{n=0}^{\infty} f_n(t) \right) dt = \sum\limits_{n=0}^{\infty} \int_I f_n(t) dt$$
 
 ---
 
