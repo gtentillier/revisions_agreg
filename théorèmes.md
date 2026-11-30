@@ -2759,6 +2759,22 @@ Utiliser l'inégalité $|f + g|^p \leq (|f| + |g|)(|f + g|)^{p-1}$ pour $p \geq 
 
 ---
 
+## Lemme de Fatou
+
+Soit $(E, \mathcal{A}, \mu)$ un espace mesuré et $(f_n)_{n \in \mathbb{N}}$ une suite de fonctions mesurables positives sur $E$. Alors :
+
+$$
+\int_E \liminf_{n \to +\infty} f_n \, d\mu \leq \liminf_{n \to +\infty} \int_E f_n \, d\mu.
+$$
+
+Pour retenir le sens : ça peut servir à majorer une intégrale, donc la limite est dans l'intégrale à gauche, si $f_n$ converge simplement vers $f$, on a :
+
+$$
+\int_E f \, d\mu \leq \liminf_{n \to +\infty} \int_E f_n \, d\mu.
+$$
+
+---
+
 ## Mesurabilité terme à terme
 
 Soit $f1, f2, \ldots, fn$ des fonctions de $(E, \mathcal{A})$ dans $(E_i, \mathcal{A}_i)$, $i = 1, \ldots, n$. Posons $f = (f1, f2, \ldots, fn)$ : E $\to E_1 \times E_2 \times \ldots \times E_n$. 
@@ -2846,12 +2862,84 @@ Si $f_n$ est une suite de fonctions mesurables à valeurs dans $\overline{\mathb
 
 ---
 
+## Théorème de Fubini-Lebesgue
+
+Soit $(E, \mathcal{A}, \mu)$ et $(F, \mathcal{B}, \nu)$ deux espaces mesurés, avec $\mu$ et $\nu$ des mesures $\sigma$-finies.<br>$(E \times F, \mathcal{A} \otimes \mathcal{B}, \mu \otimes \nu)$ est l'espace produit.<br>Soit $f : E \times F \to \mathbb{C}$ intégrable sur $E \times F$.
+
+Alors :
+1. Pour $\mu$-presque tout $y \in F$, la fonction $x \mapsto \int_F f(x, y) \, d\nu(y)$ est bien définie, et intégrable sur $E$.
+2. Pour $\nu$-presque tout $x \in E$, la fonction $y \mapsto \int_E f(x, y) \, d\mu(x)$ est bien définie, et intégrable sur $F$.
+3. On a l'égalité des intégrales :
+$$
+\int_{E \times F} f \, d(\mu \otimes \nu) = \int_E \left( \int_F f(x, y) \, d\nu(y) \right) d\mu(x) = \int_F \left( \int_E f(x, y) \, d\mu(x) \right) d\nu(y).
+$$
+
+---
+
+## Théorème de Fubini-Tonelli
+
+Soit $(E, \mathcal{A}, \mu)$ et $(F, \mathcal{B}, \nu)$ deux espaces mesurés, avec $\mu$ et $\nu$ des mesures $\sigma$-finies.<br>$(E \times F, \mathcal{A} \otimes \mathcal{B}, \mu \otimes \nu)$ est l'espace mesuré produit.<br>Soit $f : E \times F \to [0, +\infty]$ une fonction $\mathcal{A} \otimes \mathcal{B}$-mesurable. 
+
+Alors :
+1. La fonction $x \mapsto \int_F f(x, y) \, d\nu(y)$ est $\mathcal{A}$-mesurable sur $E$.
+2. La fonction $y \mapsto \int_E f(x, y) \, d\mu(x)$ est $\mathcal{B}$-mesurable sur $F$.
+3. On a l'égalité des intégrales :
+$$
+\int_{E \times F} f \, d(\mu \otimes \nu) = \int_E \left( \int_F f(x, y) \, d\nu(y) \right) d\mu(x) = \int_F \left( \int_E f(x, y) \, d\mu(x) \right) d\nu(y).
+$$
+
+---
+
+## Théorème de continuité d'une intégrale à paramètre
+
+Soit $I$ un intervalle de $\mathbb{R}$ (ou un espace métrique) $(E, \mathcal{A}, \mu)$ un espace mesuré. Soit $f : E \times I \to \mathbb{C}$ telle que :
+
+1. Pour tout $t \in I$, la fonction $x \mapsto f(x, t)$ est mesurable.
+2. Pour $\mu$-presque tout $x \in E$, la fonction $t \mapsto f(x, t)$ est continue sur $I$.
+3. Il existe $\varphi$ intégrable sur $E$ telle que pour tout $t \in I$ et pour $\mu$-presque tout $x \in E$, $|f(x, t)| \le \varphi(t)$.
+
+Alors la fonction $F : x \mapsto \int_I f(x, t) dt$ est bien définie et continue sur $I$.
+
+---
+
+## Théorème de convergence dominée
+
+Soit $(E, \mathcal{A}, \mu)$ un espace mesuré et $(f_n)_{n \in \mathbb{N}} : E \to \mathbb{C}$ mesurables.
+
+Supposons que :
+
+1. $(f_n)$ converge simplement vers $f$ $\mu$-presque partout.
+2. Il existe $\varphi$ intégrable sur $E$ telle que pour tout $n \in \mathbb{N}$ et $\mu$-presque tout $x \in E$, $|f_n(x)| \le \varphi(x)$.
+
+Alors :
+1. $f$ et les $f_n$ sont intégrables sur $E$
+2. $\int_E |f_n - f| d\mu \xrightarrow[n \to \infty]{} 0$
+3. $\int_E f_n d\mu \xrightarrow[n \to \infty]{} \int_E f d\mu$
+
+---
+
 ## Théorème de convergence monotone / Beppo-Levi
 
 Soit $(f_n)$ une suite croissante de fonctions à valeurs dans $[0, +\infty]$ mesurables sur $(E, \mathcal{A})$, alors $f = \lim_{n \to +\infty} f_n$ est mesurable positive et :
 $$
 \int_E f d\lambda = \lim_{n \to +\infty} \int_E f_n d\lambda
 $$
+
+---
+
+## Théorème de dérivation d'une intégrale à paramètre
+
+Soit $(E, \mathcal{A}, \mu)$ un espace mesuré et $I$ un intervalle de $\mathbb{R}$. Soit $f : E \times I \to \mathbb{C}$ telle que :
+
+1. Pour tout $t \in I$, la fonction $x \mapsto f(x, t)$ est intégrable sur $E$.
+2. Pour $\mu$-presque tout $x \in E$, la fonction $t \mapsto f(x, t)$ est dérivable (resp. $\mathcal{C}^1$) sur $I$.
+3. Il existe $\varphi$ intégrable sur $E$ telle que pour tout $t \in I$ et $\mu$-presque tout $x \in E$, $|\frac{\partial f}{\partial t}(x, t)| \le \varphi(t)$.
+
+Alors :
+1. $F : t \mapsto \int_E f(x, t) dx$ est dérivable (resp. $\mathcal{C}^1$) sur $I$
+2. $x \mapsto \frac{\partial f}{\partial t}(x, t)$ est intégrable sur $E$ pour tout $t \in I$
+3. Pour tout $t \in I$ : $F'(t) = \int_E \frac{\partial f}{\partial t}(x, t) dx$
+
 
 ---
 
@@ -2938,48 +3026,6 @@ $$f^{-1}(\mathcal{B}) = \{f^{-1}(B) : B \in \mathcal{B}\}$$
 ### Lemme de transport
 
 Soit $f : E \to F$ une application, et $\mathcal{C}$ une classe de parties de $F$. Alors $f^{-1}(\sigma(\mathcal{C})) = \sigma(f^{-1}(\mathcal{C}))$.
-
----
-
-# Intégration sur un intervalle quelconque
-
-## Théorème de continuité d'une intégrale à paramètre
-
-Soit $X\subset E$ un espace vectoriel normé de dimension finie et $I$ un intervalle de $\mathbb{R}$. Soit $f : X \times I \to \mathbb{C}$ telle que :
-
-1. Pour tout $x \in X$, la fonction $t \mapsto f(x, t)$ est continue par morceaux sur $I$.
-2. Pour tout $t \in I$, la fonction $x \mapsto f(x, t)$ est continue sur $X$.
-3. Il existe $\varphi \in \mathcal{C}_{m}(I, \mathbb{R}^+)$ intégrable sur $I$ telle que pour tout $(x, t) \in X \times I$, $|f(x, t)| \le \varphi(t)$ (hypothèse de domination).
-
-Alors la fonction $F : x \mapsto \int_I f(x, t) dt$ est définie et continue sur $X$.
-
----
-
-## Théorème de convergence dominée
-
-Soit $(f_n)_{n \in \mathbb{N}}$ une suite de fonctions $\mathcal{C}_{m}(I, \mathbb{C})$ où $I$ est un intervalle de $\mathbb{R}$.
-Supposons que :
-
-1. La suite $(f_n)$ converge simplement sur $I$ vers une fonction $f$ continue par morceaux sur $I$.
-2. Il existe $\varphi \in \mathcal{C}_{m}(I, \mathbb{R}^+)$ intégrable sur $I$ telle que pour tout $n \in \mathbb{N}$ et tout $x \in I$, $|f_n(x)| \le \varphi(x)$.
-
-Alors $f$ et les $f_n$ sont intégrables sur $I$ et :
-$$\int_I f_n(t) dt \xrightarrow[n \to \infty]{} \int_I f(t) dt$$
-
----
-
-## Théorème de dérivation d'une intégrale à paramètre
-
-Soit $X$ et $I$ deux intervalles de $\mathbb{R}$. Soit $f : X \times I \to \mathbb{C}$ telle que :
-
-1. Pour tout $x \in X$, la fonction $t \mapsto f(x, t)$ est continue par morceaux et intégrable sur $I$.
-2. La fonction $f$ admet une dérivée partielle selon $x$, notée $\frac{\partial f}{\partial x}$, telle que :
-   - Pour tout $x \in X$, $t \mapsto \frac{\partial f}{\partial x}(x, t)$ est continue par morceaux sur $I$.
-   - Pour tout $t \in I$, $x \mapsto \frac{\partial f}{\partial x}(x, t)$ est continue sur $X$.
-3. Il existe $\varphi \in \mathcal{C}_{m}(I, \mathbb{R}^+)$ intégrable sur $I$ telle que pour tout $(x, t) \in X \times I$, $|\frac{\partial f}{\partial x}(x, t)| \le \varphi(t)$ (hypothèse de domination).
-
-Alors $F : x \mapsto \int_I f(x, t) dt$ est de classe $\mathcal{C}^1$ sur $X$ et :
-$$F'(x) = \int_I \frac{\partial f}{\partial x}(x, t) dt$$
 
 ---
 
