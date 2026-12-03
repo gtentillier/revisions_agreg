@@ -95,13 +95,16 @@ $$\left\| f(b) - \sum_{k=0}^n \frac{f^{(k)}(a)}{k!} (b-a)^k \right\| \le \frac{(
 Alors :
 $$f(b) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!} (b-a)^k + \int_a^b \frac{(b-t)^n}{n!} f^{(n+1)}(t) dt$$"
 20,Sinus de la somme,Analyse complexe,"Soient $a, b \in \mathbb{C}$. On a :
-Moyen mnémotechnique : ""sico cosi coco moins sisi""
+
+Moyen mnémotechnique : ""sico cosi coco - sisi""
+
 $$\sin(a+b) = \sin(a)\cos(b) + \cos(a)\sin(b)$$
 
 En particulier, pour $b=a$ :
 $$\sin(2a) = 2\sin(a)\cos(a)$$"
 21,Cosinus de la somme,Analyse complexe,"Soient $a, b \in \mathbb{C}$. On a :
-Moyen mnémotechnique : ""sico cosi coco moins sisi""
+
+Moyen mnémotechnique : ""sico cosi coco - sisi""
 
 $$\cos(a+b) = \cos(a)\cos(b) - \sin(a)\sin(b)$$
 En particulier, pour $b=a$ :
@@ -745,14 +748,14 @@ $$ \cos(x) = \sum\limits_{k=0}^{\infty} (-1)^k \frac{x^{2k}}{(2k)!}$$"
 Soit $f : U \to \mathbb{C}$ une fonction. On écrit $f = P + iQ$ où $P, Q : U \to \mathbb{R}$ sont les parties réelle et imaginaire de $f$. On identifie $U$ à un ouvert de $\mathbb{R}^2$.
 La fonction $f$ est holomorphe sur $U$ si et seulement si $P$ et $Q$ sont différentiables sur $U$ et vérifient les équations de Cauchy-Riemann :
 $$ \frac{\partial P}{\partial x} = \frac{\partial Q}{\partial y} \quad \text{et} \quad \frac{\partial P}{\partial y} = -\frac{\partial Q}{\partial x} $$"
-104,Intégrale d'une fonction continue selon un chemin $C^1_pm$,Analyse complexe,"Soit $U$ un ouvert de $\mathbb{C}$ et $\gamma : [a,b] \to U$ un chemin de classe $C^1$ par morceaux. Soit $f : U \to \mathbb{C}$ une fonction continue. On définit l'intégrale de $f$ selon $\gamma$ par :
+104,Intégrale d'une fonction continue selon un chemin $C^1_{pm}$,Analyse complexe,"Soit $U$ un ouvert de $\mathbb{C}$ et $\gamma : [a,b] \to U$ un chemin de classe $C^1$ par morceaux. Soit $f : U \to \mathbb{C}$ une fonction continue. On définit l'intégrale de $f$ selon $\gamma$ par :
 $$ \int_{\gamma} f(z) \, dz = \int_a^b f(\gamma(t)) \cdot \gamma'(t) \, dt $$"
 105,Chemin opposé,Analyse complexe,"Soit $U$ un ouvert de $\mathbb{C}$ et $\gamma : [a,b] \to U$ un chemin. On définit le chemin opposé $\tilde{\gamma} : [-b,-a] \to U$ par :
 $$ \tilde{\gamma}(t) = \gamma(-t) $$
 Alors $\int_{\tilde{\gamma}} f(z) \, dz = -\int_\gamma f(z) \, dz$."
 106,Longueur d'un chemin,Analyse complexe,"Soit $U$ un ouvert de $\mathbb{C}$ et $\gamma : [a,b] \to U$ un chemin de classe $C^1$. La longueur du chemin $\gamma$ est définie par :
 $$ Long(\gamma) = \int_a^b |\gamma'(t)| \, dt $$"
-107,Indice d'un lacet,Analyse complexe,"Soit $\gamma : [a,b] \to \mathbb{C}$ un lacet de classe $C^1_pm$. Pour tout point $z \in \mathbb{C} \setminus \text{Im}(\gamma)$, on définit l'indice de $\gamma$ par rapport à $z$ par :
+107,Indice d'un lacet,Analyse complexe,"Soit $\gamma : [a,b] \to \mathbb{C}$ un lacet de classe $C^1_{pm}$. Pour tout point $z \in \mathbb{C} \setminus \text{Im}(\gamma)$, on définit l'indice de $\gamma$ par rapport à $z$ par :
 $$ \text{ind}_{\gamma}(z) = \frac{1}{2i\pi} \int_{\gamma} \frac{dw}{w-z} $$
 L'application $\text{ind}_{\gamma} : \mathbb{C} \setminus \text{Im}(\gamma) \to \mathbb{C}$ est continue et à valeurs dans $\mathbb{Z}$."
 108,Caractérisation de l'existance d'une primitive d'une fonction complexe continue,Analyse complexe,"Soit $U$ un ouvert de $\mathbb{C}$ et $f : U \to \mathbb{C}$ une fonction continue. Alors $f$ admet une primitive sur $U$ si et seulement si pour tout lacet $\gamma : [a,b] \to U$ de classe $C^1$ par morceaux, on a :
@@ -827,7 +830,8 @@ L'algorithme s'arrête lorsque le reste est nul. Le dernier reste non nul est un
 L'algorithme d'Euclide étendu permet, en remontant les égalités ou en maintenant des suites de coefficients, de déterminer deux éléments $u, v \in A$ tels que :
 $$ au + bv = \text{pgcd}(a, b) $$
 Cette relation est appelée relation de Bézout."
-120,Existence d'un élément maximal dans une famille d'idéaux,Anneaux,"Soit $A$ un anneau principal, $K \not ={\emptyset}$. Toute famille d'idéaux \{I_\alpha\}_{\alpha \in K} de $A$ admet un idéal maximal pour l'inclusion.
+120,Existence d'un élément maximal dans une famille d'idéaux,Anneaux,"Soit $A$ un anneau principal, $K \not ={\emptyset}$. Toute famille d'idéaux ${(I_\alpha)}_{\alpha \in K}$ de $A$ admet un idéal maximal pour l'inclusion.
+
 En particulier, tout idéal propre de $A$ est contenu dans un idéal maximal."
 121,Propriété de la moyenne,Analyse complexe,"Soit $U$ un ouvert de $\mathbb{C}$, $z_0 \in U$, $r > 0$ tel que $\overline{D(z_0, r)} \subseteq U$. Soit $f : U \to \mathbb{C}$ une fonction holomorphe. Alors
 
@@ -841,16 +845,16 @@ $$f(z_0) = \frac{1}{\pi r^2} \int_{D(z_0, r)} f(z) dz$$"
 1. Si $|f|$ atteint un maximum local en un point $z_0 \in U$, alors $f$ est constante sur $U$.
 2. Si de plus $U$ est borné et que $f$ est continue sur $\overline{U}$, alors $|f|$ atteint son maximum sur $\partial U$, ie
    $$\max_{z \in \overline{U}} |f(z)| = \max_{z \in \partial U} |f(z)|$$"
-123,Holomorphie des intégrales à paramètre,Analyse complexe,"Soit $U$ un ouvert de $\mathbb{C}$, $f : U \times [a, b] \to \mathbb{C}$ telle que :
+123,Holomorphie des intégrales à paramètre,Analyse complexe,"Soit $U$ un ouvert de $\mathbb{C}$, $(E, \mathcal{A}, \mu)$ un espace mesuré et $f : U \times E \to \mathbb{C}$ telle que :
 
-1. $\forall t \in [a, b]$, la fonction $z \mapsto f(z, t)$ est holomorphe sur $U$.
-2. $\forall z \in U$, la fonction $t \mapsto f(z, t)$ est continue par morceaux sur $[a, b]$.
-3. $\exists \varphi : [a,b] \to \mathbb{R}_+$ intégrable telle que $\forall (z, t) \in U \times [a, b]$, $|f(z, t)| \leq \varphi(t)$.
+1. Pour $\mu$-presque tout $t \in E$, la fonction $z \mapsto f(z, t)$ est holomorphe sur $U$.
+2. $\forall z \in U$, la fonction $t \mapsto f(z, t)$ est mesurable sur $E$.
+3. $\exists \varphi : E \to \mathbb{R}_+$ intégrable telle que $\forall z \in U$, pour $\mu$-presque tout $t \in E$, $|f(z, t)| \leq \varphi(t)$.
 
 Alors la fonction :
-$$F(z) = \int_a^b f(z, t) dt$$
-est holomorphe sur $U$ et on a $\forall k \in \mathbb{N}$, $\forall z \in U$ :
-$$F^{(k)}(z) = \int_a^b \frac{\partial^k f}{\partial z^k}(z, t) dt$$"
+$$F(z) = \int_E f(z, t) \, d\mu(t)$$
+est bien définie et holomorphe sur $U$ et on a $\forall k \in \mathbb{N}$, $\forall z \in U$ :
+$$F^{(k)}(z) = \int_E \frac{\partial^k f}{\partial z^k}(z, t) \, d\mu(t)$$"
 124,Limite uniforme de fonctions holomorphes,Analyse complexe,"Soit $U$ un ouvert de $\mathbb{C}$ et $(f_n)_{n \in \mathbb{N}}$ une suite de fonctions holomorphes sur $U$. On suppose que $(f_n)$ converge uniformément sur tout compact de $U$ vers une fonction $f : U \to \mathbb{C}$.
 
 Alors $f$ est holomorphe sur $U$ et on a $\forall k \in \mathbb{N}$, $(f_n^{(k)})_{n \in \mathbb{N}}$ converge uniformément sur tout compact de $U$ vers $f^{(k)}$."
@@ -2182,3 +2186,6 @@ Alors :
 $$
 \int_{E \times F} f \, d(\mu \otimes \nu) = \int_E \left( \int_F f(x, y) \, d\nu(y) \right) d\mu(x) = \int_F \left( \int_E f(x, y) \, d\mu(x) \right) d\nu(y).
 $$"
+"322","Critère de Bertrand","Analyse Réelle","Soit $\alpha, \beta \geq 0$. La série et l'intégrale suivantes convergent si et seulement si $\alpha > 1$ ou $\alpha = 1$ et $\beta > 1$.
+$$\sum_{n=2}^{\infty} \frac{1}{n^{\alpha} (\log n)^{\beta}}$$
+$$\int_{2}^{\infty} \frac{1}{x^{\alpha} (\log x)^{\beta}} dx$$"

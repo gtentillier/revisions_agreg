@@ -702,6 +702,16 @@ Soit $n \in \mathbb{N}^*$.
 
 ---
 
+# Analyse Réelle
+
+## Critère de Bertrand
+
+Soit $\alpha, \beta \geq 0$. La série et l'intégrale suivantes convergent si et seulement si $\alpha > 1$ ou $\alpha = 1$ et $\beta > 1$.
+$$\sum_{n=2}^{\infty} \frac{1}{n^{\alpha} (\log n)^{\beta}}$$
+$$\int_{2}^{\infty} \frac{1}{x^{\alpha} (\log x)^{\beta}} dx$$
+
+---
+
 # Analyse complexe
 
 ## Caractérisation de l'existance d'une primitive d'une fonction complexe continue
@@ -735,7 +745,8 @@ Soit $U$ un ouvert de $\mathbb{C}$, $z_0 \in U$ et $f : U \setminus \{z_0\} \to 
 ## Cosinus de la somme
 
 Soient $a, b \in \mathbb{C}$. On a :
-Moyen mnémotechnique : "sico cosi coco moins sisi"
+
+Moyen mnémotechnique : "sico cosi coco - sisi"
 
 $$\cos(a+b) = \cos(a)\cos(b) - \sin(a)\sin(b)$$
 En particulier, pour $b=a$ :
@@ -789,28 +800,28 @@ Soit $U$ un ouvert étoilé autour de $z_0$ dans $\mathbb{C}$ et $f : U \to \mat
 
 ## Holomorphie des intégrales à paramètre
 
-Soit $U$ un ouvert de $\mathbb{C}$, $f : U \times [a, b] \to \mathbb{C}$ telle que :
+Soit $U$ un ouvert de $\mathbb{C}$, $(E, \mathcal{A}, \mu)$ un espace mesuré et $f : U \times E \to \mathbb{C}$ telle que :
 
-1. $\forall t \in [a, b]$, la fonction $z \mapsto f(z, t)$ est holomorphe sur $U$.
-2. $\forall z \in U$, la fonction $t \mapsto f(z, t)$ est continue par morceaux sur $[a, b]$.
-3. $\exists \varphi : [a,b] \to \mathbb{R}_+$ intégrable telle que $\forall (z, t) \in U \times [a, b]$, $|f(z, t)| \leq \varphi(t)$.
+1. Pour $\mu$-presque tout $t \in E$, la fonction $z \mapsto f(z, t)$ est holomorphe sur $U$.
+2. $\forall z \in U$, la fonction $t \mapsto f(z, t)$ est mesurable sur $E$.
+3. $\exists \varphi : E \to \mathbb{R}_+$ intégrable telle que $\forall z \in U$, pour $\mu$-presque tout $t \in E$, $|f(z, t)| \leq \varphi(t)$.
 
 Alors la fonction :
-$$F(z) = \int_a^b f(z, t) dt$$
-est holomorphe sur $U$ et on a $\forall k \in \mathbb{N}$, $\forall z \in U$ :
-$$F^{(k)}(z) = \int_a^b \frac{\partial^k f}{\partial z^k}(z, t) dt$$
+$$F(z) = \int_E f(z, t) \, d\mu(t)$$
+est bien définie et holomorphe sur $U$ et on a $\forall k \in \mathbb{N}$, $\forall z \in U$ :
+$$F^{(k)}(z) = \int_E \frac{\partial^k f}{\partial z^k}(z, t) \, d\mu(t)$$
 
 ---
 
 ## Indice d'un lacet
 
-Soit $\gamma : [a,b] \to \mathbb{C}$ un lacet de classe $C^1_pm$. Pour tout point $z \in \mathbb{C} \setminus \text{Im}(\gamma)$, on définit l'indice de $\gamma$ par rapport à $z$ par :
+Soit $\gamma : [a,b] \to \mathbb{C}$ un lacet de classe $C^1_{pm}$. Pour tout point $z \in \mathbb{C} \setminus \text{Im}(\gamma)$, on définit l'indice de $\gamma$ par rapport à $z$ par :
 $$ \text{ind}_{\gamma}(z) = \frac{1}{2i\pi} \int_{\gamma} \frac{dw}{w-z} $$
 L'application $\text{ind}_{\gamma} : \mathbb{C} \setminus \text{Im}(\gamma) \to \mathbb{C}$ est continue et à valeurs dans $\mathbb{Z}$.
 
 ---
 
-## Intégrale d'une fonction continue selon un chemin $C^1_pm$
+## Intégrale d'une fonction continue selon un chemin $C^1_{pm}$
 
 Soit $U$ un ouvert de $\mathbb{C}$ et $\gamma : [a,b] \to U$ un chemin de classe $C^1$ par morceaux. Soit $f : U \to \mathbb{C}$ une fonction continue. On définit l'intégrale de $f$ selon $\gamma$ par :
 $$ \int_{\gamma} f(z) \, dz = \int_a^b f(\gamma(t)) \cdot \gamma'(t) \, dt $$
@@ -908,7 +919,9 @@ $$\text{Res}(f, z_0) = a_{-1}$$
 ## Sinus de la somme
 
 Soient $a, b \in \mathbb{C}$. On a :
-Moyen mnémotechnique : "sico cosi coco moins sisi"
+
+Moyen mnémotechnique : "sico cosi coco - sisi"
+
 $$\sin(a+b) = \sin(a)\cos(b) + \cos(a)\sin(b)$$
 
 En particulier, pour $b=a$ :
@@ -1459,7 +1472,8 @@ Plus précisément, un élément $d \in \mathbb{A}$ est un pgcd des $(a_i)$ si e
 
 ## Existence d'un élément maximal dans une famille d'idéaux
 
-Soit $A$ un anneau principal, $K \not ={\emptyset}$. Toute famille d'idéaux \{I_\alpha\}_{\alpha \in K} de $A$ admet un idéal maximal pour l'inclusion.
+Soit $A$ un anneau principal, $K \not ={\emptyset}$. Toute famille d'idéaux ${(I_\alpha)}_{\alpha \in K}$ de $A$ admet un idéal maximal pour l'inclusion.
+
 En particulier, tout idéal propre de $A$ est contenu dans un idéal maximal.
 
 ---
