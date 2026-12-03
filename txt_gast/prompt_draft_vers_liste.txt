@@ -1,1 +1,0 @@
-ajoute les XX "théorèmes" (dont des définitions) de #draft.md dans #liste_theoremes.csv, en conservant exactement les titres (colonne "nom_theoreme") et les contenus (colonne "expression_LaTeX") sans rien modifier.
