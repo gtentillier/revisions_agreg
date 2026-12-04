@@ -387,8 +387,6 @@ Calculer le rang de $A$, déterminer une base de son image et une base de son no
   $$\big((1,-1,3,0),(7,-1,0,3)\big).$$
 
 </details>"
-40,Lemme de Gauss,Groupes,"Soient $a, b, c \in \mathbb{Z}$. Si $a \mid bc$ et si $a$ est premier avec $b$, c'est-à-dire si $\operatorname{pgcd}(a,b)=1$, alors :
-$$a \mid c.$$"
 41,Caractérisation du rang d'une matrice,Algèbre linéaire,"Soit $A \in \mathcal{M}_{m,n}(\mathbb{K})$. Le rang de $A$, noté $\operatorname{rg}(A)$, est caractérisé par les propriétés équivalentes suivantes :
 
 1. $\operatorname{rg}(A)$ est la dimension de l'espace engendré par les colonnes de $A$ ; c'est aussi la dimension de l'espace engendré par ses lignes.
@@ -1041,13 +1039,13 @@ Le groupe obtenu $E \rtimes_\rho GL(E)$ est le **groupe affine** de $E$, noté $
 ---
 
 </details>
-<br>"
+<br>",oui
 "151","Éléments de torsion et sous-groupe de torsion","Groupes","Soit $G$ un groupe. Un élément $g \in G$ est un **élément de torsion** si son ordre est fini, i.e. si $g^n = e$ pour un certain entier $n \ge 1$.
 
 Si $G$ est abélien, l'ensemble des éléments de torsion de $G$ forme un sous-groupe de $G$, appelé le **sous-groupe de torsion** de $G$."
 "152","Théorème de structure des groupes abéliens de type fini","Groupes","Soit $G$ un groupe abélien de type fini. Alors il existe un entier $r \ge 0$ et des entiers $n_1, \dots, n_k \ge 2$ tels que :
 $$G \cong \mathbb{Z}^r \times \mathbb{Z}/n_1\mathbb{Z} \times \dots \times \mathbb{/Z}/n_k\mathbb{Z}$$
-où $n_1 | n_2 | \dots | n_k$. La suite d'entiers $(n_1, \dots, n_k)$ est unique et ses éléments sont appelés les facteurs invariants de $G$."
+où $n_1 | n_2 | \dots | n_k$. La suite d'entiers $(n_1, \dots, n_k)$ est unique et ses éléments sont appelés les facteurs invariants de $G$.",oui
 "153","Formule de Burnside","Groupes","Soit $G$ un groupe fini agissant sur un ensemble fini $E$. Alors le nombre d'orbites de $E$ sous l'action de $G$ est donné par la formule de Burnside :
 $$\frac{1}{|G|} \sum_{g \in G} |E^g|$$
 où $E^g = \{x \in E \mid g \cdot x = x\}$ est l'ensemble des points fixes de $g$."
@@ -2186,6 +2184,6 @@ Alors :
 $$
 \int_{E \times F} f \, d(\mu \otimes \nu) = \int_E \left( \int_F f(x, y) \, d\nu(y) \right) d\mu(x) = \int_F \left( \int_E f(x, y) \, d\mu(x) \right) d\nu(y).
 $$"
-"322","Critère de Bertrand","Analyse Réelle","Soit $\alpha, \beta \geq 0$. La série et l'intégrale suivantes convergent si et seulement si $\alpha > 1$ ou $\alpha = 1$ et $\beta > 1$.
+"322","Critère de Bertrand","Analyse réelle","Soit $\alpha, \beta \geq 0$. La série et l'intégrale suivantes convergent si et seulement si $\alpha > 1$ ou $\alpha = 1$ et $\beta > 1$.
 $$\sum_{n=2}^{\infty} \frac{1}{n^{\alpha} (\log n)^{\beta}}$$
 $$\int_{2}^{\infty} \frac{1}{x^{\alpha} (\log x)^{\beta}} dx$$"

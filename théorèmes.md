@@ -702,16 +702,6 @@ Soit $n \in \mathbb{N}^*$.
 
 ---
 
-# Analyse Réelle
-
-## Critère de Bertrand
-
-Soit $\alpha, \beta \geq 0$. La série et l'intégrale suivantes convergent si et seulement si $\alpha > 1$ ou $\alpha = 1$ et $\beta > 1$.
-$$\sum_{n=2}^{\infty} \frac{1}{n^{\alpha} (\log n)^{\beta}}$$
-$$\int_{2}^{\infty} \frac{1}{x^{\alpha} (\log x)^{\beta}} dx$$
-
----
-
 # Analyse complexe
 
 ## Caractérisation de l'existance d'une primitive d'une fonction complexe continue
@@ -1018,6 +1008,14 @@ Alors la série $\sum a_n b_n$ converge.
 Pour les fonctions : soient $f : [0, +\infty[ \to \mathbb{R}$ une fonction de classe $\mathcal{C}^1$ décroissante vers $0$ et $g : [0, +\infty[ \to \mathbb{R}$ une fonction continue telle que la fonction $G : x \mapsto \int_0^x g(t) \, dt$ soit bornée sur $[0, +\infty[$.
 
 Alors l'intégrale $\int_0^{+\infty} f(t) g(t) \, dt$ converge.
+
+---
+
+## Critère de Bertrand
+
+Soit $\alpha, \beta \geq 0$. La série et l'intégrale suivantes convergent si et seulement si $\alpha > 1$ ou $\alpha = 1$ et $\beta > 1$.
+$$\sum_{n=2}^{\infty} \frac{1}{n^{\alpha} (\log n)^{\beta}}$$
+$$\int_{2}^{\infty} \frac{1}{x^{\alpha} (\log x)^{\beta}} dx$$
 
 ---
 
@@ -2430,13 +2428,6 @@ Un groupe $G$ est dit parfait si $D(G) := [G,G] = G$.
 
 1. Le groupe symétrique $\mathfrak{S}_n$ est engendré par les transpositions $(i, j)$. Il est aussi engendré par les transpositions élémentaires $(i, i+1)$.
 2. Le groupe alterné $\mathfrak{A}_n$ est engendré par les 3-cycles $(i, j, k)$.
-
----
-
-## Lemme de Gauss
-
-Soient $a, b, c \in \mathbb{Z}$. Si $a \mid bc$ et si $a$ est premier avec $b$, c'est-à-dire si $\operatorname{pgcd}(a,b)=1$, alors :
-$$a \mid c.$$
 
 ---
 
