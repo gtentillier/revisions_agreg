@@ -1358,15 +1358,16 @@ Cette relation est appelée relation de Bézout.
 
 ---
 
-## Algèbre sur un anneau commutatif
+## Algèbre
 
 Soit $R$ un anneau commutatif. Une $R$-**algèbre** est un anneau $A$ muni d'un morphisme d'anneaux $f : R \to A$ tel que $f(R) \subseteq Z(A)$.
 
-Autrement dit, une $R$-algèbre est un ensemble $(A, +, \times, \cdot)$ muni de deux lois de composition interne $+$ et $\times$ et d'une loi de composition externe $\cdot : R \times A \to A$ telle que :
+Si de plus $R$ est un corps, une $R$-algèbre est un ensemble $(A, +, \times, \cdot)$ muni de deux lois de composition interne $+$ et $\times$ et d'une loi de composition externe $\cdot : R \times A \to A$ telle que :
 
 1. $(A, +, \times)$ est un anneau.
 2. $(A, +, \cdot)$ est un $R$-espace vectoriel.
-3. $\forall r \in R, \forall x, y \in A, r \cdot (xy) = (r \cdot x)y = x(r \cdot y)$.
+3. La loi $\cdot$ est compatible avec la loi $\times$ :
+$$\forall r \in R, \forall x, y \in A, \quad r \cdot (xy) = (r \cdot x)y = x(r \cdot y)$$
 
 ---
 
