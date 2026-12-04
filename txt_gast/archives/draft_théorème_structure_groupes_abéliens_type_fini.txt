@@ -1,0 +1,35 @@
+G groupe abélien de type fini
+
+G_tors = {x in G, x de torsion, ie x d'ordre fini}
+
+G_tors est un sous-groupe de G, distingué car G est abélien (il serait distingué dans le cas général).
+
+G_tors est de type fini car G est de type fini, et tous les éléments de G_tors sont d'ordre fini, donc G_tors est fini.
+
+Théorème de structure des groupes abéliens finis : G_tors est isomorphe à un produit direct de groupes cycliques d'ordre une puissance de nombre premier.
+
+G isomorphe à G_tors * G/G_tors ?
+
+Montrons que G/G_tors est libre de type fini.
+
+G/G_tors est de type fini car G est de type fini, ainsi la famille des classes de G/G_tors engendrée par l'image d'une famille génératrice de G est une famille génératrice de G/G_tors.
+
+Prenons une sous-famille libre de cardinal maximal de G/G_tors, parmi la famille génératrice (π(g_1), ..., π(g_n)).
+(s'il n'y en a pas, alors tous les éléments de G/G_tors sont d'ordre fini, donc n'importe quel relevé est d'ordre fini, donc dans G_tors, donc G/G_tors = {0} isomorphe à Z^0., G est isomorphe à G_tors.)
+
+notons la (π(g_1), ..., π(g_r)) quitte à permuter l'ordre des g_i.
+
+Considérons le groupe L = <π(g_1), ..., π(g_r)>. par définition, L est isomorphe à Z^r.
+
+tout élément de G/G_tors a un multiple dans L, car sinon on pourrait ajouter un élément à la famille libre de cardinal maximal, ce qui est impossible. comme G/G_tors est de type fini, on peut choisir ce multiple de manière uniforme, c'est-à-dire qu'il existe M in N, tel que pour tout g in G, M π(g) in L. (M = produit des facteurs k_i tq k_i*π(g_i) in L.)
+
+## Dernière étape
+
+Considérons le morphisme de groupes abéliens f : G -> M*Z^r x G_tors, défini par f(g) = (M a_1, ..., M a_r, x). où (a_1, ..., a_r) sont les coordonnées de M π(g) dans la base (π(g_1), ..., π(g_r)) de L, et x = g - π(g) in G_tors.
+
+f injectif : si f(g) = 0, alors M^2 π(g) = 0, donc π(g) = 0 car π(g) est dans G/G_tors qui est sans torsion, donc g in G_tors. De plus, x = g - π(g) = g - 0 = g in G_tors, donc g = 0.
+
+f surjectif : soit (M a_1, ..., M a_r, x) in M*Z^r x G_tors. Montrons qu'il existe g in G tel que f(g) = (M a_1, ..., M a_r, x).
+Posons g = a_1 g_1 + ... + a_r g_r + x. Alors π(g) = a_1 π(g_1) + ... + a_r π(g_r) in L, et M π(g) = (M a_1, ..., M a_r) in L. De plus, g - π(g) = x in G_tors. Donc f(g) = (M a_1, ..., M a_r, x).
+
+Enfin, M*Z^r est isomorphe à Z^r, donc G est isomorphe à Z^r x G_tors.
