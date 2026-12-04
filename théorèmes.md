@@ -1,5 +1,17 @@
 # Algèbre linéaire
 
+## Adhérence des matrices diagonalisables
+
+$$
+\overline{D_n(\mathbb{C})} = M_n(\mathbb{C})
+$$
+
+$$
+\overline{D_n(\mathbb{R})} = T_n(\mathbb{R})
+$$
+
+---
+
 ## Application linéaire duale / transposée
 
 Soit $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels et soit $u \in \mathcal{L}(E,F)$. L'application linéaire duale (ou transposée) de $u$ est l'application linéaire $u^* := {}^{\mathcal{t}}u \in \mathcal{L}(F^*,E^*)$ définie par :
@@ -26,18 +38,52 @@ $C_{ij} = (-1)^{i+j} \det(A_{ij})$, où $A_{ij}$ est la matrice obtenue en suppr
 
 ---
 
+## Caractérisation de la liberté d'une famille avec les mineurs
+
+Une famille de vecteurs $(v_1, \ldots, v_m)$ dans un espace vectoriel $E$ de dimension $n$ est libre si et seulement si la matrice formée par les vecteurs $v_1, \ldots, v_m$ (considérés comme colonnes, dans une base de $E$) possède un mineur d'ordre $m$ non nul. En particulier, si $m > n$, la famille est forcément liée.
+
+Exemple : produit vectoriel de deux vecteurs dans $\mathbb{R}^3$ :
+
+Soit $u = (u_1, u_2, u_3)$ et $v = (v_1, v_2, v_3)$ deux vecteurs de $\mathbb{R}^3$. Le produit vectoriel $u \wedge v$ est défini par :
+$$
+u \wedge v = \left( 
+\begin{vmatrix} u_2 & v_2 \\ u_3 & v_3 \end{vmatrix}, 
+-\begin{vmatrix} u_1 & v_1 \\ u_3 & v_3 \end{vmatrix}, 
+\begin{vmatrix} u_1 & v_1 \\ u_2 & v_2 \end{vmatrix} 
+\right).
+$$
+
+$(u,v)$ forme une famille libre si et seulement si $u \wedge v \neq 0$, c'est-à-dire si et seulement si une coordonnée de $u \wedge v$ est non nulle, qui sont les mineurs d'ordre 2 de la matrice formée par $u$ et $v$.
+
+---
+
+## Caractérisation des endomorphismes nilpotents
+
+Soit $u \in \mathcal{L}(E)$. Les propositions suivantes sont équivalentes :
+1. $u$ est nilpotent
+2. $\pi_u(X) = X^m$, $m \in \mathbb{N}^*$
+3. $\chi_u(X) = X^n$
+4. $u$ est trigonalisable et $\mathrm{Sp}(u) = \{0\}$
+5. La matrice de $u$ dans une base convenable est triangulaire supérieure stricte.
+
+---
+
 ## Caractérisation des matrices diagonalisables
 
 Une matrice $A \in \mathcal{M}_n(\mathbb{K})$ est diagonalisable sur $\mathbb{K}$ si et seulement si l'une des conditions suivantes est vérifiée :
 
-1. Son polynôme caractéristique $\chi_A$ est scindé (ie. u est scindé) sur $\mathbb{K}$ et la dimension de chaque sous-espace propre est égale à la multiplicité de la valeur propre correspondante.
-2. Son polynôme minimal $m_A$ est scindé à racines simples sur $\mathbb{K}$.
+1. $\chi_A$ est scindé (ie. u est scindé) sur $\mathbb{K}$ et la dimension de chaque sous-espace propre est égale à la multiplicité de la valeur propre correspondante.
+2. Son polynôme minimal $\pi_A$ est scindé à racines simples sur $\mathbb{K}$.
 
 ---
 
 ## Caractérisation des matrices trigonalisables
 
-Une matrice $A \in \mathcal{M}_n(\mathbb{K})$ est trigonalisable sur $\mathbb{K}$ si et seulement si son polynôme caractéristique $\chi_A$ est scindé sur $\mathbb{K}$.
+Soit $A \in \mathcal{M}_n(\mathbb{K})$. Les propositions suivantes sont équivalentes :
+
+1. $A$ est trigonalisable sur $\mathbb{K}$.
+2. $\chi_A$ est scindé sur $\mathbb{K}$.
+3. $\pi_A$ est scindé sur $\mathbb{K}$.
 
 ---
 
@@ -99,6 +145,23 @@ De plus, $d$ et $n$ sont des polynômes en $u$.
 
 ---
 
+## Décomposition de Frobenius
+
+Soit $u \in \mathcal{L}(E)$. Il existe $B$ une base de $E$, et des polynômes $P_1 | P_2 | \ldots | P_r$ unitaires de degré $\geq 1$ tels que la matrice de $u$ dans la base $B$ soit de la forme :
+
+$$
+\begin{pmatrix}
+C(P_1) & 0 & \ldots & 0 \\
+0 & C(P_2) & \ldots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \ldots & C(P_r)
+\end{pmatrix}
+$$
+
+De plus, les polynômes $P_1, \ldots, P_r$ sont uniques.
+
+---
+
 ## Définition et formule de la comatrice
 
 Soit $A \in \operatorname{M}_n(\mathbb{K})$. $\operatorname{Com}(A) = (C_{ij})_{1 \leq i,j \leq n}$ où $C_{ij}$ est le cofacteur de $A$ d'indice $(i,j)$.
@@ -126,11 +189,12 @@ De plus, on a les propriétés suivantes :
 
 Un endomorphisme $u \in \mathcal{L}(E)$ est dit **cyclique** ssi $\exists x \in E$ tel que $(x, u(x), u^2(x), \dots, u^{n-1}(x))$ forme une base de $E$.
 
-$$u \text{ est cyclique }$$
-$$\iff m_u = \chi_u$$
-$$\iff C(u) = \mathbb{K}[u]$$
+Ceci équivaut à $\pi_u = \chi_u$
 
-Si $u$ est diagonalisable, alors $u$ est cyclique $\iff u$ est à valeurs propres simples.
+Si $u \in \mathcal{L}(E)$ est diagonalisable, on a même les équivalences suivantes :
+1. $u$ est cyclique
+2. $C(u) = \mathbb{K}[u]$
+3. $\chi_u$ est à racines simples
 
 ---
 
@@ -211,6 +275,10 @@ $SL(E) = \{ f \in \mathcal{GL}(E) \mid \det(f) = 1 \} = \operatorname{ker}(\det 
 $SL(E) \lhd \mathcal{GL}(E)$ et $GL(E) / SL(E) \simeq \mathbb{K}^*$.
 
 $SL_n(\mathbb{K})$ est engendré par les transvections $T_{ij}(\lambda) = I_n + \lambda E_{ij}$, où $i \neq j$ et $\lambda \in \mathbb{K}$.
+
+De plus, le groupe dérivé $D(SL_n(\mathbb{K})) := [SL_n(\mathbb{K}), SL_n(\mathbb{K})] = SL_n(\mathbb{K})$.
+
+Et enfin, le groupe dérivé $D(GL_n(\mathbb{K})) := [GL_n(\mathbb{K}), GL_n(\mathbb{K})] = SL_n(\mathbb{K})$.
 
 ---
 
@@ -634,6 +702,16 @@ Soit $n \in \mathbb{N}^*$.
 
 ---
 
+# Analyse Réelle
+
+## Critère de Bertrand
+
+Soit $\alpha, \beta \geq 0$. La série et l'intégrale suivantes convergent si et seulement si $\alpha > 1$ ou $\alpha = 1$ et $\beta > 1$.
+$$\sum_{n=2}^{\infty} \frac{1}{n^{\alpha} (\log n)^{\beta}}$$
+$$\int_{2}^{\infty} \frac{1}{x^{\alpha} (\log x)^{\beta}} dx$$
+
+---
+
 # Analyse complexe
 
 ## Caractérisation de l'existance d'une primitive d'une fonction complexe continue
@@ -667,7 +745,8 @@ Soit $U$ un ouvert de $\mathbb{C}$, $z_0 \in U$ et $f : U \setminus \{z_0\} \to 
 ## Cosinus de la somme
 
 Soient $a, b \in \mathbb{C}$. On a :
-Moyen mnémotechnique : "sico cosi coco moins sisi"
+
+Moyen mnémotechnique : "sico cosi coco - sisi"
 
 $$\cos(a+b) = \cos(a)\cos(b) - \sin(a)\sin(b)$$
 En particulier, pour $b=a$ :
@@ -721,28 +800,28 @@ Soit $U$ un ouvert étoilé autour de $z_0$ dans $\mathbb{C}$ et $f : U \to \mat
 
 ## Holomorphie des intégrales à paramètre
 
-Soit $U$ un ouvert de $\mathbb{C}$, $f : U \times [a, b] \to \mathbb{C}$ telle que :
+Soit $U$ un ouvert de $\mathbb{C}$, $(E, \mathcal{A}, \mu)$ un espace mesuré et $f : U \times E \to \mathbb{C}$ telle que :
 
-1. $\forall t \in [a, b]$, la fonction $z \mapsto f(z, t)$ est holomorphe sur $U$.
-2. $\forall z \in U$, la fonction $t \mapsto f(z, t)$ est continue par morceaux sur $[a, b]$.
-3. $\exists \varphi : [a,b] \to \mathbb{R}_+$ intégrable telle que $\forall (z, t) \in U \times [a, b]$, $|f(z, t)| \leq \varphi(t)$.
+1. Pour $\mu$-presque tout $t \in E$, la fonction $z \mapsto f(z, t)$ est holomorphe sur $U$.
+2. $\forall z \in U$, la fonction $t \mapsto f(z, t)$ est mesurable sur $E$.
+3. $\exists \varphi : E \to \mathbb{R}_+$ intégrable telle que $\forall z \in U$, pour $\mu$-presque tout $t \in E$, $|f(z, t)| \leq \varphi(t)$.
 
 Alors la fonction :
-$$F(z) = \int_a^b f(z, t) dt$$
-est holomorphe sur $U$ et on a $\forall k \in \mathbb{N}$, $\forall z \in U$ :
-$$F^{(k)}(z) = \int_a^b \frac{\partial^k f}{\partial z^k}(z, t) dt$$
+$$F(z) = \int_E f(z, t) \, d\mu(t)$$
+est bien définie et holomorphe sur $U$ et on a $\forall k \in \mathbb{N}$, $\forall z \in U$ :
+$$F^{(k)}(z) = \int_E \frac{\partial^k f}{\partial z^k}(z, t) \, d\mu(t)$$
 
 ---
 
 ## Indice d'un lacet
 
-Soit $\gamma : [a,b] \to \mathbb{C}$ un lacet de classe $C^1_pm$. Pour tout point $z \in \mathbb{C} \setminus \text{Im}(\gamma)$, on définit l'indice de $\gamma$ par rapport à $z$ par :
+Soit $\gamma : [a,b] \to \mathbb{C}$ un lacet de classe $C^1_{pm}$. Pour tout point $z \in \mathbb{C} \setminus \text{Im}(\gamma)$, on définit l'indice de $\gamma$ par rapport à $z$ par :
 $$ \text{ind}_{\gamma}(z) = \frac{1}{2i\pi} \int_{\gamma} \frac{dw}{w-z} $$
 L'application $\text{ind}_{\gamma} : \mathbb{C} \setminus \text{Im}(\gamma) \to \mathbb{C}$ est continue et à valeurs dans $\mathbb{Z}$.
 
 ---
 
-## Intégrale d'une fonction continue selon un chemin $C^1_pm$
+## Intégrale d'une fonction continue selon un chemin $C^1_{pm}$
 
 Soit $U$ un ouvert de $\mathbb{C}$ et $\gamma : [a,b] \to U$ un chemin de classe $C^1$ par morceaux. Soit $f : U \to \mathbb{C}$ une fonction continue. On définit l'intégrale de $f$ selon $\gamma$ par :
 $$ \int_{\gamma} f(z) \, dz = \int_a^b f(\gamma(t)) \cdot \gamma'(t) \, dt $$
@@ -840,7 +919,9 @@ $$\text{Res}(f, z_0) = a_{-1}$$
 ## Sinus de la somme
 
 Soient $a, b \in \mathbb{C}$. On a :
-Moyen mnémotechnique : "sico cosi coco moins sisi"
+
+Moyen mnémotechnique : "sico cosi coco - sisi"
+
 $$\sin(a+b) = \sin(a)\cos(b) + \cos(a)\sin(b)$$
 
 En particulier, pour $b=a$ :
@@ -950,29 +1031,29 @@ $$(f^{-1})'(b) = \frac{1}{f'(a)} = \frac{1}{f'(f^{-1}(b))}$$
 
 ## Développement limité de l'exponentielle
 
-Soit $n \in \mathbb{N}$. Au voisinage de $0$, on a :
-$$ e^x = \sum\limits_{k=0}^{n} \frac{x^k}{k!} + O(x^{n+1}) $$
+Pour tout $x \in \mathbb{R}$, on a :
+$$ e^x = \sum\limits_{k=0}^{\infty} \frac{x^k}{k!}$$
 
 ---
 
 ## Développement limité du cosinus
 
-Soit $n \in \mathbb{N}$. Au voisinage de $0$, on a :
-$$ \cos(x) = \sum\limits_{k=0}^{n} (-1)^k \frac{x^{2k}}{(2k)!} + O(x^{2n+2}) $$
+Pour tout $x \in \mathbb{R}$ :
+$$ \cos(x) = \sum\limits_{k=0}^{\infty} (-1)^k \frac{x^{2k}}{(2k)!}$$
 
 ---
 
 ## Développement limité du logarithme
 
-Soit $n \in \mathbb{N}^*$. Au voisinage de $0$, on a :
-$$ \ln(1+x) = \sum\limits_{k=1}^{n} (-1)^{k-1} \frac{x^k}{k} + O(x^{n+1}) $$
+Pour tout $x \in ]-1, 1[$, on a :
+$$ \ln(1+x) = \sum\limits_{k=0}^{\infty} (-1)^{k} \frac{x^{k+1}}{k+1}$$
 
 ---
 
 ## Développement limité du sinus
 
-Soit $n \in \mathbb{N}$. Au voisinage de $0$, on a :
-$$ \sin(x) = \sum\limits_{k=0}^{n} (-1)^k \frac{x^{2k+1}}{(2k+1)!} + O(x^{2n+3}) $$
+Pour tout $x \in \mathbb{R}$ :
+$$ \sin(x) = \sum\limits_{k=0}^{\infty} (-1)^k \frac{x^{2k+1}}{(2k+1)!}$$
 
 ---
 
@@ -1097,6 +1178,34 @@ La suite $(u_n)$ converge dans $\mathbb{R}$ si et seulement si $\limsup_{n \to \
 
 ---
 
+## Primitives de $\frac{1}{cos^2(x)}$, $\frac{1}{sin^2(x)}$, $\frac{1}{cos(x)}$, $\frac{1}{sin(x)}$, $\frac{1}{\sqrt{1-x^2}}$
+
+On a les primitives suivantes :
+
+- $\int \frac{dx}{\cos^2(x)} = \tan(x) + C$
+- $\int \frac{dx}{\sin^2(x)} = -\cot(x) + C$
+- $\int \frac{dx}{\cos(x)} = \frac{1}{2}\ln|\frac{1+\sin(x)}{1-\sin(x)}| + C$
+- $\int \frac{dx}{\sin(x)} = \ln|\tan(\frac{x}{2})| + C$
+- $\int \frac{dx}{\sqrt{1-x^2}} = \arcsin(x) + C$ = $-\arccos(x) + C$
+
+---
+
+## Règles de bioche
+
+Pour calculer une intégrale trigonométrique, on peut utiliser les règles de bioche. Ces règles permettent de savoir quel changement de variable utiliser pour simplifier l'intégrale en fonction de la parité et de la périodicité de la fonction à intégrer.
+
+On se donne l'intégrale $\int f(x) dx$ avec $f$ une fonction trigonométrique. On note $F(x) = \int f(x) dx$ une primitive de $f$.
+
+- Si la transformation $x \mapsto -x$ laisse $f(x)dx$ inchangée, alors on peut utiliser le changement de variable $u = \cos(x)$ pour simplifier l'intégrale.
+- Si la transformation $x \mapsto \pi - x$ laisse $f(x)dx$ inchangée, alors on peut utiliser le changement de variable $u = \sin(x)$ pour simplifier l'intégrale.
+- Si la transformation $x \mapsto \pi + x$ laisse $f(x)dx$ inchangée, alors on peut utiliser le changement de variable $u = \tan(x)$ pour simplifier l'intégrale.
+- Sinon, on peut utiliser le changement de variable $u = \tan(\frac{x}{2})$ pour simplifier l'intégrale.
+
+Dans ce dernier cas, on a les relations suivantes :
+$$\sin(x) = \frac{2u}{1+u^2}, \quad \cos(x) = \frac{1-u^2}{1+u^2}, \quad dx = \frac{2du}{1+u^2}.$$
+
+---
+
 ## Sommation des relations de comparaison
 
 Soient $(u_n)$ une suite réelle et $(v_n)$ une suite de réels positifs.
@@ -1192,7 +1301,7 @@ Autrement dit, l'image d'un intervalle par une fonction continue est un interval
 
 ---
 
-## Théorème du point fixe de Banach
+## Théorème du point fixe de Banach-Picard
 
 Soit $(E, d)$ un espace métrique complet non vide. Soit $f : E \to E$ une application contractante, c'est-à-dire qu'il existe $k \in [0, 1[$ tel que :
 $$\forall x, y \in E, d(f(x), f(y)) \le k d(x, y)$$
@@ -1308,17 +1417,6 @@ Soit $A$ un anneau commutatif. Alors $A$ est un corps ssi les seuls idéaux de $
 
 ---
 
-## Caractérisation d'un élément irréductible dans un anneau principal
-
-Soit $A$ un anneau principal. Soit $p \in A \setminus \{0\}$.
-Les assertions suivantes sont équivalentes :
-
-1. $p$ est irréductible.
-2. L'idéal $(p)$ est premier.
-3. L'idéal $(p)$ est maximal.
-
----
-
 ## Caractérisation de l'égalité des idéaux engendrés par deux éléments
 
 Soit $A$ un anneau commutatif intègre, $a, b \in A$.
@@ -1374,7 +1472,8 @@ Plus précisément, un élément $d \in \mathbb{A}$ est un pgcd des $(a_i)$ si e
 
 ## Existence d'un élément maximal dans une famille d'idéaux
 
-Soit $A$ un anneau principal, $K \not ={\emptyset}$. Toute famille d'idéaux \{I_\alpha\}_{\alpha \in K} de $A$ admet un idéal maximal pour l'inclusion.
+Soit $A$ un anneau principal, $K \not ={\emptyset}$. Toute famille d'idéaux ${(I_\alpha)}_{\alpha \in K}$ de $A$ admet un idéal maximal pour l'inclusion.
+
 En particulier, tout idéal propre de $A$ est contenu dans un idéal maximal.
 
 ---
@@ -1397,15 +1496,7 @@ Soit $n \ge 1$ et $k \in \mathbb{Z}$. On note $\bar{k}$ la classe de $k$ dans $\
 
 ---
 
-## Idéal principal / Anneau principal
-
-Un idéal $I$ d'un anneau $A$ est dit **principal** s'il existe un élément $a \in A$ tel que $I = (a) = \{ax : x \in A\}$.
-
-Un anneau unitaire commutatif intègre $A$ est dit **principal** si tout idéal de $A$ est principal.
-
----
-
-## Idéal, premier, maximal, caractérisations et propriétés
+## Idéal
 
 Soit $A$ un anneau commutatif. Une partie $I$ est un **idéal** de $A$ si :
 
@@ -1415,18 +1506,11 @@ $(ii)$ $\forall a \in A, \forall x \in I, ax \in I$.
 
 ---
 
-**Idéal premier** : Un idéal $I$ de $A$ est **premier** ssi $A/I$ est un anneau **intègre**
+## Idéal principal / Anneau principal
 
-$\iff I \neq A$ et : $\forall a, b \in A, ab \in I \implies a \in I \text{ ou } b \in I$.
+Un idéal $I$ d'un anneau $A$ est dit **principal** s'il existe un élément $a \in A$ tel que $I = (a) = \{ax : x \in A\}$.
 
-**Idéal maximal** : Un idéal $I$ de $A$ est **maximal** si $A/I$ est un **corps**
-
-$\iff I \neq A$ et les seuls idéaux contenant $I$ sont $I$ et $A$.
-
-_Propriétés_ :
-
-- Si $A$ est intègre, pour $p \in A \setminus \{0\}$, si $(p)$ est premier, alors $p$ est irréductible.
-- Tout idéal maximal est premier.
+Un anneau unitaire commutatif intègre $A$ est dit **principal** si tout idéal de $A$ est principal.
 
 ---
 
@@ -1473,7 +1557,7 @@ Une application $\varphi : A \to B$ est un **morphisme d'anneaux** si :
 - $\forall x, y \in A, \varphi(xy) = \varphi(x)\varphi(y)$
 - $\varphi(1_A) = 1_B$
 
-$\ker \varphi = \{x \in A, \varphi(x) = 0_B\}$ est un **idéal** de $A$.
+$\ker \varphi = \{x \in A, \varphi(x) = 0_B\}$ est un **idéal** de $A$. Réciproquement, si $I$ est un idéal de $A$, alors I est le noyau d'un morphisme d'anneaux canonique $\pi : A \to A/I$.
 
 On parle d'**isomorphisme**, **endomorphisme** ou **automorphisme** selon les propriétés usuelles.
 
@@ -1560,6 +1644,43 @@ $$A/\ker f \simeq \text{Im } f$$
 
 ---
 
+## Élément irréductible, Idéal premier, maximal et propriétés
+
+Soit $A$ un anneau commutatif unitaire. Soit $p \in A \setminus \{0\}$, $I$ un idéal de $A$.
+
+1. $p$ est **irréductible** si $p \notin A^\times$ et si $p = ab$ avec $a, b \in A$, alors $a \in A^\times$ ou $b \in A^\times$.
+2. $I$ est **premier** si $A/I$ est un anneau intègre.
+3. $I$ est **maximal** si $A/I$ est un corps.
+
+De plus, on a les caractérisations suivantes :
+1. $I$ est **premier** si et seulement si $I \neq A$ et : $\forall a, b \in A, ab \in I \implies a \in I$ ou $b \in I$.
+2. $I$ est **maximal** si et seulement si $I \neq A$ et les seuls idéaux contenant $I$ sont $I$ et $A$.
+
+_Propriétés_ :
+
+- Tout idéal maximal est premier.
+- Si $A$ est intègre, pour $p \in A \setminus \{0\}$, si $(p)$ est premier, alors $p$ est irréductible.
+- Si $A$ est principal, pour $p \in A \setminus \{0\}$, les trois propositions suivantes sont équivalentes :
+  - $p$ est irréductible
+  - $(p)$ est premier
+  - $(p)$ est maximal.
+
+<details>
+<summary>Contre-exemples d'élément p irréductible mais (p) non premier</summary>
+
+---
+
+### Exemple 1 : $A = \mathbb{Z}[i\sqrt{5}]$, $p = 1 + i\sqrt{5}$ ou $2$.
+En effet, $1 + i\sqrt{5}$ est irréductible mais $(1 + i\sqrt{5})$ n'est pas premier car $2 \cdot 3 = 6 = (1 + i\sqrt{5})(1 - i\sqrt{5})$ mais $2, 3 \notin (p)$.<br>
+Ou alors, $2$ est irréductible mais $(2)$ n'est pas premier car $2 \cdot 3 = 6 = (1 + i\sqrt{5})(1 - i\sqrt{5})$ mais $(1+i\sqrt{5}), (1-i\sqrt{5}) \notin (2)$.
+
+### Exemple 2 : $A = \mathbb{Z}[X^2, X^3]$, $p = X^2$.
+En effet, $X^2$ est irréductible mais $(X^2)$ n'est pas premier car $X^3 \cdot X^3 = X^6 = X^2 \cdot X^4$ mais $X^3 \notin (X^2)$.
+
+</details>
+
+---
+
 ## Éléments associés, irréductibles, nilpotents d'un anneau
 
 - **Élément associé** : $a, b \in A$ sont associés s'il existe $u \in A^\times$ tel que $a = ub$.
@@ -1573,6 +1694,211 @@ Un anneau est dit **réduit** si seul $0$ est nilpotent.
 ## Éléments inversibles d'un anneau
 
 Un élément $x \in A$ est **inversible** s'il existe $y \in A$ tel que $xy = yx = 1_A$. L'ensemble des éléments inversibles est noté $A^\times$ ou $U(A)$.
+
+---
+
+# Corps
+
+## Caractérisation des extensions algébriques de type fini
+
+Soit $L/K$ une extension de corps. Alors les conditions suivantes sont équivalentes :
+
+1. $L/K$ est algébrique et de type fini.
+2. $L/K$ est finie, c'est-à-dire que $[L : K] < \infty$.
+
+---
+
+## Caractéristique d'un corps
+
+Soit $K$ un corps. La caractéristique de $K$ est le plus petit entier $n \in \mathbb{N}$ tel que $n \cdot 1 = 0$ dans $K$, si un tel entier existe, et $0$ sinon.
+
+Autrement dit, en considérant l'unique morphisme d'anneaux $\varphi : \mathbb{Z} \to K$ tel que $\varphi(1) = 1$, son noyau est un idéal de $\mathbb{Z}$, donc de la forme $n \mathbb{Z}$ pour un certain $n \in \mathbb{N}$. La caractéristique de $K$ est alors définie comme étant cet entier $n$.
+
+Si $n \geq 1$, alors $n \geq 2$ car $\varphi(1) = 1_{K} \neq 0_{K}$, et $Z/n\mathbb{Z}$ est un sous-corps de $K$, donc $n$ est premier. On a donc $\text{car}(K) = 0$ ou $\text{car}(K) = p$ pour un certain nombre premier $p$.
+
+---
+
+## Clôture algébrique
+
+Une extension de corps $L/K$ est une **clôture algébrique** de $K$ si $L$ est algébriquement clos et si $L/K$ est algébrique.
+
+---
+
+## Corps
+
+Soit $A$ un anneau commutatif intègre unitaire. A est un corps si et seulement si $A^\times = A \setminus \{0\}$.
+
+En particulier, il est intègre donc différent de $\{0\}$, ce qui impose $1 \neq 0$.
+
+---
+
+## Corps algébriquement clos
+
+Un corps $K$ est dit **algébriquement clos** si tout polynôme non constant $P \in K[X]$ admet une racine dans $K$.
+
+---
+
+## Corps de décomposition
+
+Le corps de décomposition d'un polynôme $P \in K[X]$ est la plus petite (pour l'inclusion) extension de corps $L/K$ telle que $P$ est scindé sur $L$.
+
+Tout polynôme $P \in K[X]$ admet un corps de décomposition $K_P$, et $[K_P : K] \leq \deg(P)!$
+
+De plus, ce corps est unique à isomorphisme de $K$-algèbre près.
+
+---
+
+## Corps de rupture
+
+Soit $K$ un corps et $P \in K[X]$ un polynôme unitaire irréductible de degré $n \geq 1$.
+
+Alors $K[X]/(P)$ est un corps de rupture de $P$ sur $K$, et on a $[K[X]/(P) : K] = n$.
+
+En effet, si $x$ est l'image de $X$ dans $K[X]/(P)$, alors $P(x) = 0$ et $\{1, x, \dots, x^{n-1}\}$ est une base de $K[X]/(P)$ sur $K$.
+
+---
+
+## Corps parfait
+
+Un corps $K$ de caractéristique $p > 0$ est parfait si et seulement si le morphisme de Frobenius $\text{Frob} : K \to K$ est surjectif.
+
+En particulier, un corps fini est parfait.
+
+---
+
+## Extension de corps
+
+Soit $K, L$ deux corps. On dit que $L$ est une extension du corps $K$, ou $L/K$ est une extension de corps ssi :
+$$
+\exist \varphi : K \to L \text{ morphisme de corps injectif.}
+$$ 
+
+Dans ce cas, $L$ est un $K$-espace vectoriel, et on note $[L : K] = \dim_K L$ le degré de l'extension.
+
+Si $[L : K] < +\infty$, on parle d'extension finie et si $[L : K] = +\infty$, on parle d'extension infinie.
+
+---
+
+## Extension de corps de type fini
+
+Soit $L/K$ une extension de corps. On dit que $L/K$ est de **type fini** s'il existe un nombre fini d'éléments $\alpha_1, \dots, \alpha_n \in L$ tels que $L = K(\alpha_1, \dots, \alpha_n)$.
+
+---
+
+## Morphisme de Frobenius
+
+Soit $K$ un corps de caractéristique $p > 0$. Le morphisme de Frobenius est le morphisme d'anneaux $\text{Frob} : K \to K$ défini par $\text{Frob}(x) = x^p$.
+
+Ce morphisme est injectif, car si $x^p = 0$, alors $x = 0$. S'il est surjectif, on dit que $K$ est parfait.
+
+---
+
+## Morphisme de corps
+
+Soit $K$ et $L$ deux corps. Un morphisme de corps est un morphisme d'anneaux $f : K \to L$.
+
+Un tel morphisme est injectif, car si $f(x) = 0$ pour un certain $x \in K$, alors $f(x)$ n'est pas inversible dans $L$, donc $x$ n'est pas inversible dans $K$, ce qui implique que $x = 0$.
+
+---
+
+## Procédé de calcul du polynôme minimal d'un élément algébrique
+
+Soit $K$ un corps et $L$ une extension finie de $K$. Soit $\beta \in L$ un élément algébrique sur $K$. Notons $\mathcal{P}_{L/K,\beta}$ le polynôme minimal de $\beta$ sur $K$, de degré $r = [K(\beta) : K] \geq 1$.
+
+On considère l'endomorphisme $M_\beta \in \mathcal{L}_K(L)$ suivant :
+$$
+M_\beta : x \mapsto \beta x
+$$
+
+On a alors :
+$$
+\chi_{L/K,\beta} := \det(X \cdot \text{id}_L - M_\beta) = \mathcal{P}_{L/K,\beta}^{r}
+$$
+
+On définit la norme et la trace de $\beta$ sur $K$ par :
+$$
+\operatorname{N}_{L/K}(\beta) := \det(M_\beta)
+\quad \text{et} \quad
+\operatorname{Tr}_{L/K}(\beta) := \text{tr}(M_\beta)
+$$
+
+Si $\mathcal{P}_{L/K,\beta}$ est de degré $r$ et qu'on connaît ses $r$ racines $\alpha_1, \dots, \alpha_r$, alors :
+$$
+\operatorname{N}_{L/K}(\beta) = (\prod_{i=1}^r \alpha_i)^{r}
+\quad \text{et} \quad
+\operatorname{Tr}_{L/K}(\beta) = r \sum_{i=1}^r \alpha_i
+$$
+
+---
+
+## Sous-anneau d'une extension de corps algébrique contenant le corps de base
+
+Soit $L/K$ une extension de corps algébrique et $A$ un sous-anneau de $L$ contenant $K$.
+
+$A$ est un corps.
+
+---
+
+## Sous-corps
+
+Soit $K$ un corps. Un sous-corps de $K$ est un sous-anneau $L \subset K$ qui est lui-même un corps.
+
+Autrement dit $L \in \mathcal{P}(K)$ est un sous-corps de $K$ si :
+1. $1 \in L$
+2. $\forall x, y \in L, x - y \in L$
+3. $\forall x, y \in L^{\times}, x y^{-1} \in L$
+
+---
+
+## Théorèmes de la base téléscopique
+
+Soit $K \subset L \subset M$ trois corps. Alors :
+
+Si $B$ est une base de $L$ sur $K$ et $C$ une base de $M$ sur $L$, alors $B C = \{b c : b \in B, c \in C\}$ est une base de $M$ sur $K$. (en identifiant les élements des corps à isomorphisme près).
+
+Dans $\mathbb{N} \cup \{+\infty\}$, on a :
+$$
+[M : K] = [M : L] [L : K].
+$$
+
+---
+
+## Téléscopie de l'algébricité
+
+Soit $L/K$ une extension de corps et $M/L$ une extension de corps. Si $M/L$ et $L/K$ sont algébriques, alors $M/K$ est algébrique.
+
+---
+
+## Élément et extension algébrique ou transcendante
+
+Soit $K$ un corps et $L$ une extension de $K$. Un élément $x \in L$ est dit **algébrique** sur $K$ s'il existe un polynôme non nul $P \in K[X]$ tel que $P(x) = 0$. Sinon, on dit que $x$ est **transcendant** sur $K$.
+
+L'extension $L/K$ est dite **algébrique** si tout élément de $L$ est algébrique sur $K$. Sinon, on dit que l'extension est **transcendante**.
+
+Si $x \in L$ est algébrique sur $K$, alors il existe un polynôme unitaire irréductible $P \in K[X]$ tel que $P(x) = 0$. On dit que $P$ est le **polynôme minimal** de $x$ sur $K$. Il est unique et son degré est égal à $[K(x) : K]$. L'ensemble des polynômes de $K[X]$ annulant $x$ est l'idéal $(P)$.
+
+---
+
+# Divers
+
+## Bon ordre
+
+Un ordre sur un ensemble $E$ est dit **bon** si toute partie non vide de $E$ possède un minimum.
+
+---
+
+## Polynômes de Tchebychev
+
+Pour tout $n \in \mathbb{N}$, on définit le polynôme de Tchebychev de degré $n$ de première espèce par la relation suivante :
+$$T_n(\cos \theta) = \cos(n\theta)$$
+
+On a la relation de récurrence suivante :
+$$T_0(x) = 1, \quad T_1(x) = x, \quad T_{n+1}(x) = 2xT_n(x) - T_{n-1}(x) \quad \text{pour } n \ge 1$$
+
+De plus, pour tout $x \in \mathbb{R}$, $T_n(-x) = (-1)^n T_n(x)$, ce qui montre que $T_n$ est pair si $n$ est pair et impair si $n$ est impair.
+
+Enfin, pour $n, m \in \mathbb{N}$, on a la relation suivante :
+$$T_n(T_m(x)) = T_{nm}(x)$$
 
 ---
 
@@ -1743,7 +2069,7 @@ Le membre de gauche est la limite de la norme au carré du projeté orthogonal d
 
 ---
 
-## Inégalités de Minkowski
+## Inégalité de Minkowski (espace préhilbertien)
 
 Soit $(E, \langle \cdot, \cdot \rangle)$ un espace préhilbertien. Pour tous $x, y \in E$ :
 $$ \|x+y\| \le \|x\| + \|y\| $$
@@ -2094,6 +2420,12 @@ En particulier, tout groupe abélien simple est isomorphe à $\mathbb{Z}/p\mathb
 
 ---
 
+## Groupe parfait
+
+Un groupe $G$ est dit parfait si $D(G) := [G,G] = G$.
+
+---
+
 ## Générateurs de $\mathfrak{S}_n$ et $\mathfrak{A}_n$
 
 1. Le groupe symétrique $\mathfrak{S}_n$ est engendré par les transpositions $(i, j)$. Il est aussi engendré par les transpositions élémentaires $(i, i+1)$.
@@ -2344,9 +2676,153 @@ Soit $(E, \mathcal{A})$ et $(F, \sigma(\mathcal{C}))$ deux espaces mesurables, e
 
 ---
 
+## Fonctions étagées et théorème fondamental de l'approximation
+
+$s : (E, \mathcal{A}) \to (\mathbb{R}, {\mathcal{B(\mathbb{R})}})$ est dite étagée si elle est mesurable et prend un nombre fini de valeurs.
+
+Pour tout $f : (E, \mathcal{A}) \to (\mathbb{R}, {\mathcal{B(\mathbb{R})}})$ mesurable positive, il existe une suite croissante de fonctions étagées positives $(s_n)$ telle que $s_n \to f$ simplement.
+
+---
+
 ## Intersection de tribus
 
 L'intersection d'une famille quelconque de tribus sur un ensemble $E$ est une tribu sur $E$.
+
+---
+
+## Intégrale de Lebesgue d'une fonction mesurable quelconque
+
+Soit $f : (E, \mathcal{A}) \to ({\mathbb{R}}, \mathcal{B}({\mathbb{R}}))$ mesurable. On dit que f est intégrable si $\int_E |f| d\lambda < +\infty$. On définit dans ce cas l'intégrale de Lebesgue de $f$ sur $E$ par :
+$$
+\int_E f d\lambda = \int_E f^+ d\lambda - \int_E f^- d\lambda
+$$
+
+Si $f$ est à valeurs dans $\mathbb{C}$, on dit que $f$ est intégrable si $\int_E |f| d\lambda < +\infty$. On définit dans ce cas l'intégrale de Lebesgue de $f$ sur $E$ par :
+$$
+\int_E f d\lambda = \int_E \Re(f) d\lambda + i \int_E \Im(f) d\lambda
+$$
+
+---
+
+## Intégrale de Lebesgue d'une fonction étagée, et d'une fonction mesurable positive
+
+Soit $f : (E, \mathcal{A}) \to (\mathbb{R}, {\mathcal{B(\mathbb{R})}})$ une fonction étagée. On définit l'intégrale de Lebesgue de $f$ sur $E$ par :
+$$
+\int_E f d\lambda = \sum_{\alpha \in f(E)} \alpha \lambda(f^{-1}(\{\alpha\}))
+$$
+
+Soit $f : (E, \mathcal{A}) \to ([0, +\infty], \mathcal{B}([0, +\infty]))$ une fonction mesurable positive. On définit l'intégrale de Lebesgue de $f$ sur $E$ par :
+
+$$
+\int_E f d\lambda = \sup \left\{ \int_E s d\lambda : s \text{ est étagée et } 0 \leq s \le f \right\}
+$$
+
+---
+
+## Inégalité de Hölder
+
+Soit $(E, \mathcal{A}, \mu)$ un espace mesuré et $p, q \in [1, +\infty]$ tels que $\frac{1}{p} + \frac{1}{q} = 1$. Alors pour toutes fonctions mesurables $f, g : E \to \mathbb{C}$, on a l'inégalité suivante :
+
+$$
+\int_E |f g| \, d\mu \leq \left( \int_E |f|^p \, d\mu \right)^{1/p} \left( \int_E |g|^q \, d\mu \right)^{1/q}.
+$$
+
+<details>
+<summary>Idée de preuve</summary>
+
+---
+
+Commencer par le cas où f et g sont normalisées, et prouver par convexité que pour tous $a, b \in \mathbb{R}_+$ :
+$$
+a b \leq \frac{a^p}{p} + \frac{b^q}{q}.
+$$
+
+</details>
+
+---
+
+## Inégalité de Markov
+
+Soit $f : (E, \mathcal{A}) \to ([0, +\infty], \mathcal{B}([0, +\infty]))$ une fonction mesurable. Alors pour tout $\alpha > 0$ :
+
+$$
+\lambda(\{x \in E : f(x) \geq \alpha\}) \leq \frac{1}{\alpha} \int_E f d\lambda
+$$
+
+---
+
+## Inégalité de Minkowski
+
+Soit $(E, \mathcal{A}, \mu)$ un espace mesuré et $p \in [1, +\infty]$. Alors pour toutes fonctions $f, g \in L^p(E, \mu)$ (à valeurs dans $\mathbb{R}$ ou $\mathbb{C}$), on a l'inégalité suivante :
+$$
+\left( \int_E |f + g|^p \, d\mu \right)^{1/p} \leq \left( \int_E |f|^p \, d\mu \right)^{1/p} + \left( \int_E |g|^p \, d\mu \right)^{1/p}.
+$$
+qu'on peut réécrire :
+$$
+\|f + g\|_p \leq \|f\|_p + \|g\|_p.
+$$
+
+<details>
+<summary>Idée de preuve</summary>
+
+---
+
+Utiliser l'inégalité $|f + g|^p \leq (|f| + |g|)(|f + g|)^{p-1}$ pour $p \geq 1$ et l'inégalité de Hölder aux deux termes de la somme de droite développée.
+
+</details>
+
+---
+
+## Lemme de Fatou
+
+Soit $(E, \mathcal{A}, \mu)$ un espace mesuré et $(f_n)_{n \in \mathbb{N}}$ une suite de fonctions mesurables positives sur $E$. Alors :
+
+$$
+\int_E \liminf_{n \to +\infty} f_n \, d\mu \leq \liminf_{n \to +\infty} \int_E f_n \, d\mu.
+$$
+
+Pour retenir le sens : ça peut servir à majorer une intégrale, donc la limite est dans l'intégrale à gauche, si $f_n$ converge simplement vers $f$, on a :
+
+$$
+\int_E f \, d\mu \leq \liminf_{n \to +\infty} \int_E f_n \, d\mu.
+$$
+
+---
+
+## Mesurabilité terme à terme
+
+Soit $f1, f2, \ldots, fn$ des fonctions de $(E, \mathcal{A})$ dans $(E_i, \mathcal{A}_i)$, $i = 1, \ldots, n$. Posons $f = (f1, f2, \ldots, fn)$ : E $\to E_1 \times E_2 \times \ldots \times E_n$. 
+
+Alors $f$ est $(A, \mathcal{A}_1 \otimes \ldots \otimes \mathcal{A}_n)$-mesurable si et seulement si $f_i$ est $(A, \mathcal{A}_i)$-mesurable pour tout $i = 1, \ldots, n$
+
+---
+
+## Mesure
+
+Soit $(E, \mathcal{A})$ un espace mesurable. On dit que $\mu : \mathcal{A} \to [0, +\infty]$ est une mesure sur $(E, \mathcal{A})$ si elle satisfait les conditions suivantes :
+
+1. $\mu(\emptyset) = 0$.
+2. $\mu$ est $\sigma$-additive, c'est-à-dire que pour toute famille dénombrable $(A_n)_{n \in \mathbb{N}}$ d'ensembles disjoints de $\mathcal{A}$,
+
+$$
+\mu\left(\bigcup_{n=0}^{\infty} A_n\right) = \sum_{n=0}^{\infty} \mu(A_n).
+$$
+
+De plus, on dit que $\mu$ est finie si $\mu(E) < +\infty$ et $\sigma$-finie si $E$ peut être écrit comme une union dénombrable disjointe d'ensembles de mesure finie.
+
+Enfin, une mesure est sous-$\sigma$-additive : pour toute famille dénombrable $(A_n)_{n \in \mathbb{N}}$ d'ensembles de $\mathcal{A}$,
+
+$$
+\mu\left(\bigcup_{n=0}^{\infty} A_n\right) \leq \sum_{n=0}^{\infty} \mu(A_n).
+$$
+
+---
+
+## Mesure de Lebesgue $\lambda$ sur $\mathbb{R}^d$
+
+Il existe une unique mesure $\lambda$ sur $(\mathbb{R}^d, \mathcal{B}(\mathbb{R}^d))$ telle que $\lambda(]a_1, b_1[ \times \cdots \times ]a_d, b_d[) = \prod_{i=1}^d (b_i - a_i)$ pour tout $a_i < b_i$.
+
+De plus, $\lambda$ est $\sigma$-finie et invariante par translation.
 
 ---
 
@@ -2356,9 +2832,160 @@ Un produit cartésien fini d'ensembles dénombrables est dénombrable.
 
 ---
 
+## Propriétés de l'intégrale de Lebesgue
+
+Soit $f : (E, \mathcal{A}) \to [0, +\infty]$ mesurable.
+
+1. Si $A \in \mathcal{A}$, $\mu (A) = 0 \implies \int_A f d\lambda = 0$.
+2. $\int_E f d\lambda = \int_E f\mathbb{1}_{f>0} d\lambda$
+3. $\int_E f d\lambda = 0 \iff f = 0$ presque partout.
+4. Si $\int_E f d\lambda < +\infty$, alors $f < +\infty$ presque partout.
+
+De plus, si $f$ est mesurable à valeurs dans $\mathbb{C}$ :
+$$
+\left| \int_E f d\lambda \right| \leq \int_E |f| d\lambda
+$$
+
+---
+
 ## Réunion dénombrable d'ensembles dénombrables
 
 Une réunion dénombrable d'ensembles dénombrables est dénombrable.
+
+---
+
+## Structure de l'ensemble des fonctions mesurables à valeurs dans $(\mathbb{K},\mathcal{B}(\mathbb{K}))$
+
+L'ensemble des fonctions mesurables à valeurs dans $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$ sur un espace mesurable $(E, \mathcal{A})$ est une algèbre, munie des lois de composition internes $+$ et $\cdot$ définies par :
+
+$$
+(f + g)(x) = f(x) + g(x) \quad \text{et} \quad (f \cdot g)(x) = f(x) \cdot g(x)
+$$
+
+pour toutes fonctions $f$ et $g$ mesurables et tout $x \in E$.
+
+et de la loi de composition externe définie par :
+
+$$
+(\alpha \cdot f)(x) = \alpha \cdot f(x)
+$$
+
+De plus, si $f$ et $g$ sont à valeurs dans $\overline{\mathbb{R}}$ ou $\mathbb{C}$ et mesurables, alors $f^+$, $f^-$, $|f|$, $\max(f,g)$ et $\min(f,g)$ sont mesurables.
+
+Si $f_n$ est une suite de fonctions mesurables à valeurs dans $\overline{\mathbb{R}}$, alors $\sup f_n$, $\inf f_n$, $\limsup f_n$ et $\liminf f_n$ sont mesurables. Si de plus $f_n$ converge simplement vers une fonction $f$, alors $f$ est mesurable.
+
+---
+
+## Théorème de Fubini-Lebesgue
+
+Soit $(E, \mathcal{A}, \mu)$ et $(F, \mathcal{B}, \nu)$ deux espaces mesurés, avec $\mu$ et $\nu$ des mesures $\sigma$-finies.<br>$(E \times F, \mathcal{A} \otimes \mathcal{B}, \mu \otimes \nu)$ est l'espace produit.<br>Soit $f : E \times F \to \mathbb{C}$ intégrable sur $E \times F$.
+
+Alors :
+1. Pour $\mu$-presque tout $y \in F$, la fonction $x \mapsto \int_F f(x, y) \, d\nu(y)$ est bien définie, et intégrable sur $E$.
+2. Pour $\nu$-presque tout $x \in E$, la fonction $y \mapsto \int_E f(x, y) \, d\mu(x)$ est bien définie, et intégrable sur $F$.
+3. On a l'égalité des intégrales :
+$$
+\int_{E \times F} f \, d(\mu \otimes \nu) = \int_E \left( \int_F f(x, y) \, d\nu(y) \right) d\mu(x) = \int_F \left( \int_E f(x, y) \, d\mu(x) \right) d\nu(y).
+$$
+
+---
+
+## Théorème de Fubini-Tonelli
+
+Soit $(E, \mathcal{A}, \mu)$ et $(F, \mathcal{B}, \nu)$ deux espaces mesurés, avec $\mu$ et $\nu$ des mesures $\sigma$-finies.<br>$(E \times F, \mathcal{A} \otimes \mathcal{B}, \mu \otimes \nu)$ est l'espace mesuré produit.<br>Soit $f : E \times F \to [0, +\infty]$ une fonction $\mathcal{A} \otimes \mathcal{B}$-mesurable. 
+
+Alors :
+1. La fonction $x \mapsto \int_F f(x, y) \, d\nu(y)$ est $\mathcal{A}$-mesurable sur $E$.
+2. La fonction $y \mapsto \int_E f(x, y) \, d\mu(x)$ est $\mathcal{B}$-mesurable sur $F$.
+3. On a l'égalité des intégrales :
+$$
+\int_{E \times F} f \, d(\mu \otimes \nu) = \int_E \left( \int_F f(x, y) \, d\nu(y) \right) d\mu(x) = \int_F \left( \int_E f(x, y) \, d\mu(x) \right) d\nu(y).
+$$
+
+---
+
+## Théorème de continuité d'une intégrale à paramètre
+
+Soit $I$ un intervalle de $\mathbb{R}$ (ou un espace métrique) $(E, \mathcal{A}, \mu)$ un espace mesuré. Soit $f : E \times I \to \mathbb{C}$ telle que :
+
+1. Pour tout $t \in I$, la fonction $x \mapsto f(x, t)$ est mesurable.
+2. Pour $\mu$-presque tout $x \in E$, la fonction $t \mapsto f(x, t)$ est continue sur $I$.
+3. Il existe $\varphi$ intégrable sur $E$ telle que pour tout $t \in I$ et pour $\mu$-presque tout $x \in E$, $|f(x, t)| \le \varphi(t)$.
+
+Alors la fonction $F : x \mapsto \int_I f(x, t) dt$ est bien définie et continue sur $I$.
+
+---
+
+## Théorème de convergence dominée
+
+Soit $(E, \mathcal{A}, \mu)$ un espace mesuré et $(f_n)_{n \in \mathbb{N}} : E \to \mathbb{C}$ mesurables.
+
+Supposons que :
+
+1. $(f_n)$ converge simplement vers $f$ $\mu$-presque partout.
+2. Il existe $\varphi$ intégrable sur $E$ telle que pour tout $n \in \mathbb{N}$ et $\mu$-presque tout $x \in E$, $|f_n(x)| \le \varphi(x)$.
+
+Alors :
+1. $f$ et les $f_n$ sont intégrables sur $E$
+2. $\int_E |f_n - f| d\mu \xrightarrow[n \to \infty]{} 0$
+3. $\int_E f_n d\mu \xrightarrow[n \to \infty]{} \int_E f d\mu$
+
+---
+
+## Théorème de convergence monotone / Beppo-Levi
+
+Soit $(f_n)$ une suite croissante de fonctions à valeurs dans $[0, +\infty]$ mesurables sur $(E, \mathcal{A})$, alors $f = \lim_{n \to +\infty} f_n$ est mesurable positive et :
+$$
+\int_E f d\lambda = \lim_{n \to +\infty} \int_E f_n d\lambda
+$$
+
+---
+
+## Théorème de dérivation d'une intégrale à paramètre
+
+Soit $(E, \mathcal{A}, \mu)$ un espace mesuré et $I$ un intervalle de $\mathbb{R}$. Soit $f : E \times I \to \mathbb{C}$ telle que :
+
+1. Pour tout $t \in I$, la fonction $x \mapsto f(x, t)$ est intégrable sur $E$.
+2. Pour $\mu$-presque tout $x \in E$, la fonction $t \mapsto f(x, t)$ est dérivable (resp. $\mathcal{C}^1$) sur $I$.
+3. Il existe $\varphi$ intégrable sur $E$ telle que pour tout $t \in I$ et $\mu$-presque tout $x \in E$, $|\frac{\partial f}{\partial t}(x, t)| \le \varphi(t)$.
+
+Alors :
+1. $F : t \mapsto \int_E f(x, t) dx$ est dérivable (resp. $\mathcal{C}^1$) sur $I$
+2. $x \mapsto \frac{\partial f}{\partial t}(x, t)$ est intégrable sur $E$ pour tout $t \in I$
+3. Pour tout $t \in I$ : $F'(t) = \int_E \frac{\partial f}{\partial t}(x, t) dx$
+
+
+---
+
+## Théorème de la limite monotone
+
+Soit $(E, \mathcal{A}, \mu)$ un espace mesuré. Soit $(A_n)_{n \in \mathbb{N}}$ une suite de $\mathcal{A}$.
+
+Si $(A_n)_{n \in \mathbb{N}}$ est croissante, c'est-à-dire que $A_n \subseteq A_{n+1}$ pour tout $n \in \mathbb{N}$, alors :
+
+$$
+\mu\left(\bigcup_{n=0}^{\infty} A_n\right) = \lim_{n \to \infty} \mu(A_n).
+$$
+
+Si $(A_n)_{n \in \mathbb{N}}$ est décroissante, c'est-à-dire que $A_n \supseteq A_{n+1}$ pour tout $n \in \mathbb{N}$, et si $\mu(A_N) < +\infty$ APCR, alors :
+
+$$
+\mu\left(\bigcap_{n=0}^{\infty} A_n\right) = \lim_{n \to \infty} \mu(A_n).
+$$
+
+---
+
+## Théorème de sommation $\mathcal{L}^1$
+
+Soit $\sum f_n$ une série de fonctions mesurables de $(E, \mathcal{A}, \mu)$ dans $\mathbb{C}$.
+Supposons que :
+
+1. $\sum\limits_{n=0}^{\infty} \int_E |f_n| d\mu < +\infty$.
+
+Alors 
+1. Les $f_n$ sont intégrables sur $E$
+2. $\sum f_n$ converge absolument en tout point de $E$ et donc simplement vers une fonction $S \in \mathcal{L}^1(E)$
+3. $\int_E \left( \sum_{n=0}^{\infty} f_n(x) \right) d\mu = \sum\limits_{n=0}^{\infty} \int_E f_n(x) d\mu$
 
 ---
 
@@ -2385,7 +3012,6 @@ De plus, les propriétés suivantes sont vérifiées :
 
 1. Si $A, B \in \mathcal{A}$, alors $A \setminus B$, $A \cap B$, $A \cup B$ et $A \triangle B \in \mathcal{A}$.
 2. Si $(A_n)_{n \in \mathbb{N}}$ est une suite d'éléments de $\mathcal{A}$, alors $\bigcap_{n \in \mathbb{N}} A_n \in \mathcal{A}$.
-3. Si $(A_n)_{n \in \mathbb{N}}$ est une suite d'éléments de $\mathcal{A}$, alors $\bigcup_{n \in \mathbb{N}} A_n \in \mathcal{A}$.
 
 ---
 
@@ -2417,66 +3043,385 @@ Soit $f : E \to F$ une application, et $\mathcal{C}$ une classe de parties de $F
 
 ---
 
-# Intégration sur un intervalle quelconque
+# Probabilités
 
-## Théorème de continuité d'une intégrale à paramètre
+## Croissance et décroissance séquentielle
 
-Soit $X\subset E$ un espace vectoriel normé de dimension finie et $I$ un intervalle de $\mathbb{R}$. Soit $f : X \times I \to \mathbb{C}$ telle que :
+Soit $(\varOmega,\mathcal{F},\mathbb{P})$ un espace de probabilité.
 
-1. Pour tout $x \in X$, la fonction $t \mapsto f(x, t)$ est continue par morceaux sur $I$.
-2. Pour tout $t \in I$, la fonction $x \mapsto f(x, t)$ est continue sur $X$.
-3. Il existe $\varphi \in \mathcal{C}_{m}(I, \mathbb{R}^+)$ intégrable sur $I$ telle que pour tout $(x, t) \in X \times I$, $|f(x, t)| \le \varphi(t)$ (hypothèse de domination).
+Soit $(A_n)_{n \in \mathbb{N}}$ une suite d'événements telle que $A_n \subset A_{n+1}$ pour tout $n \in \mathbb{N}$. Alors, on a :
+$$\mathbb{P}\left(\bigcup_{n=1}^{\infty} A_n\right) = \lim_{n \to \infty} \mathbb{P}(A_n)$$
 
-Alors la fonction $F : x \mapsto \int_I f(x, t) dt$ est définie et continue sur $X$.
+Soit $(A_n)_{n \in \mathbb{N}}$ une suite d'événements telle que $A_{n+1} \subset A_n$ pour tout $n \in \mathbb{N}$. Alors, on a :
+$$\mathbb{P}\left(\bigcap_{n=1}^{\infty} A_n\right) = \lim_{n \to \infty} \mathbb{P}(A_n)$$
+
+---
+
+## Espace de probabilité
+
+Soit $(\varOmega,\mathcal{F},\mathbb{P})$ un espace mesuré. C'est un espace de probabilité si $\mathbb{P}(\varOmega) = 1$.
+
+---
+
+## Espérance et variable aléatoire intégrable
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité, et $X : \Omega \to [0, +\infty]$ une variable aléatoire.
+
+$$
+\mathbb{E}[X] = \int_\Omega X \, d\mathbb{P} = \int_\Omega X(\omega) \, d\mathbb{P}(\omega)
+$$
+
+Si $X : \Omega \to \mathbb{C}$ variable aléatoire, on dit que $X$ est $\mathbb{P}$-intégrable si $\mathbb{E}[|X|] < +\infty$. Dans ce cas, on définit l'espérance de $X$ par :
+
+$$
+\mathbb{E}[X] = \int_\Omega X \, d\mathbb{P} = \int_\Omega X(\omega) \, d\mathbb{P}(\omega)
+$$
+
+Propriétés de l'espérance :
+
+1. Linéarité : Pour toutes variables aléatoires intégrables $X$ et $Y$, et pour tous scalaires $a, b \in \mathbb{C}$, on a :
+   $$
+   \mathbb{E}[aX + bY] = a\mathbb{E}[X] + b\mathbb{E}[Y]
+   $$
+
+2. Positivité : Si $X \geq Y$ presque sûrement, alors $\mathbb{E}[X] \geq \mathbb{E}[Y]$ où X et Y sont réelles.
+3. Inégalité triangulaire : Pour toute variable aléatoire intégrable $X$, on a :
+   $$
+   |\mathbb{E}[X]| \leq \mathbb{E}[|X|]
+   $$
+4. Définie : Si $X$ : $\Omega \to [0, +\infty]$, alors $\mathbb{E}[X] = 0$ si et seulement si $X = 0$ presque sûrement.
+5. Si $X$ : $\Omega \to [0, +\infty]$, $\mathbb{E}[X] < +\infty$ alors $X < +\infty$ presque sûrement.
+6. Si $X$ : $\Omega \to \mathbb{C}$ $\mathbb{P}$-intégrable, $\mathbb{E}[|X|] = |\mathbb{E}[X]|$ alors $X = e^{i\theta} |X|$ presque sûrement pour un certain $\theta \in \mathbb{R}$.
+7. Si $X$ : $\Omega \to [0, +\infty]$ bornée par $M > 0$ presque sûrement, alors $\mathbb{E}[X] \leq M$.
+
+---
+
+## Formule de Bayes
+
+Soit $(\varOmega,\mathcal{F},\mathbb{P})$ un espace de probabilité et $A,B \in \mathcal{F}$ des événements tels que $\mathbb{P}(A), \mathbb{P}(B) > 0$. Alors, on a :
+$$\mathbb{P}(A \mid B) = \frac{\mathbb{P}(B \mid A) \mathbb{P}(A)}{\mathbb{P}(B)}$$
+
+---
+
+## Formule des probabilités totales
+
+Soit $(\varOmega,\mathcal{F},\mathbb{P})$ un espace de probabilité et $A_1, \ldots, A_n \in \mathcal{F}$ des événements tels que $A_i \cap A_j = \varnothing$ pour tout $i \neq j$, $\bigcup_{i=1}^{n} A_i = \varOmega$ et $\mathbb{P}(A_i) > 0$ pour tout $i$. Alors, pour tout événement $B \in \mathcal{F}$, on a :
+$$\mathbb{P}(B) = \sum_{i=1}^{n} \mathbb{P}(B \mid A_i) \mathbb{P}(A_i)$$
+
+---
+
+## Formule du crible
+
+Soit $(\varOmega,\mathcal{F},\mathbb{P})$ un espace de probabilité et $A_1, \ldots, A_n \in \mathcal{F}$ des événements. Alors, on a :
+$$\mathbb{P}\left(\bigcup_{i=1}^{n} A_i\right) = \sum_{i=1}^{n} \mathbb{P}(A_i) - \sum_{1 \leq i < j \leq n} \mathbb{P}(A_i \cap A_j) + \sum_{1 \leq i < j < k \leq n} \mathbb{P}(A_i \cap A_j \cap A_k) - \ldots + (-1)^{n+1} \mathbb{P}(A_1 \cap \ldots \cap A_n)$$
+Autrement dit, on a :
+$$\mathbb{P}\left(\bigcup_{i=1}^{n} A_i\right) = \sum_{k=1}^{n} (-1)^{k+1} \sum_{1 \leq i_1 < \ldots < i_k \leq n} \mathbb{P}(A_{i_1} \cap \ldots \cap A_{i_k})$$
+
+---
+
+## Indépendance d'événements $\implies$ indépendance des tribus engendrées
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité. Soit $(A_i)_{i \in I}$ une famille d'événements. Les deux propositions suivantes sont équivalentes :
+
+1. Les événements $(A_i)_{i \in I}$ sont mutuellement indépendants sous $\mathbb{P}$.
+2. Les tribus $(\sigma(A_i))_{i \in I}$ sont mutuellement indépendantes sous $\mathbb{P}$.
+
+---
+
+## Indépendance de classes d'événements
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité. Soit $(\mathcal{C}_i)_{i \in I}$ une famille de classes d'événements ($\mathcal{C}_i \subset \mathcal{F}$ pour tout $i \in I$).
+
+On dit que les classes d'événements $(\mathcal{C}_i)_{i \in I}$ sont mutuellement indépendantes sous $\mathbb{P}$ si pour tout $n \in \mathbb{N}^*$, pour tout $i_1, \dots, i_n \in I$ distincts, pour tout $A_1 \in \mathcal{C}_{i_1}, \dots, A_n \in \mathcal{C}_{i_n}$, on a :
+$$\mathbb{P}(A_1 \cap \dots \cap A_n) = \mathbb{P}(A_1) \cdots \mathbb{P}(A_n).$$
+
+Si de plus $I = \{1, \dots, n\}$ et pour tout $i \in I$, $\Omega \in \mathcal{C}_i$, alors la condition suivante suffit pour que les classes d'événements $(\mathcal{C}_i)_{i \in I}$ soient mutuellement indépendantes sous $\mathbb{P}$ :
+$$\forall (A_1, \dots, A_n) \in \mathcal{C}_1 \times \dots \times \mathcal{C}_n, \quad \mathbb{P}(A_1 \cap \dots \cap A_n) = \mathbb{P}(A_1) \cdots \mathbb{P}(A_n).$$
+
+---
+
+## Indépendance des $pi$-systèmes $\implies$ indépendance des tribus engendrées
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité. Soit $(\mathcal{P}_i)_{i \in I}$ une famille de $\pi$-systèmes de $\mathcal{F}$. Soit $(\mathcal{F}_i)_{i \in I}$ la famille des tribus engendrées par les $\pi$-systèmes $(\mathcal{P}_i)_{i \in I}$, c'est-à-dire pour tout $i \in I$, $\mathcal{F}_i = \sigma(\mathcal{P}_i)$.
+
+Si les $\pi$-systèmes $(\mathcal{P}_i)_{i \in I}$ sont mutuellement indépendants sous $\mathbb{P}$, alors les tribus $(\mathcal{F}_i)_{i \in I}$ sont mutuellement indépendantes sous $\mathbb{P}$.
+
+---
+
+## Indépendance par paquets
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité. Soit $(\mathcal{F}_i)_{i \in I}$ une famille de sous-tribus de $\mathcal{F}$. Soit $(I_j)_{j \in J}$ une partition de $I$.
+
+Si les sous-tribus $(\mathcal{F}_i)_{i \in I}$ sont mutuellement indépendantes sous $\mathbb{P}$, alors les sous-tribus $(\mathcal{F}_{I_j})_{j \in J}$ sont mutuellement indépendantes sous $\mathbb{P}$, où pour tout $j \in J$, $\mathcal{F}_{I_j} = \sigma(\mathcal{F}_i : i \in I_j) = \sigma(\bigcup_{i \in I_j} \mathcal{F}_i)$.
+
+---
+
+## Inégalité de Bienaymé-Tchebychev
+
+Soit $X$ une variable aléatoire réelle qui admet un moment d'ordre 2, et $a > 0$. Alors :
+$$
+\mathbb{P}(|X - \mathbb{E}[X]| \geq a) \leq \frac{\text{Var}(X)}{a^2}
+$$
+
+---
+
+## Inégalité de Hölder pour l'espérance
+
+Soit $X$ et $Y$ deux variables aléatoires à valeurs dans $[0, +\infty)$, et $p, q > 1$ tels que $\frac{1}{p} + \frac{1}{q} = 1$. Alors :
+$$
+\mathbb{E}[|XY|] \leq \mathbb{E}[|X|^p]^{1/p} \mathbb{E}[|Y|^q]^{1/q}
+$$
+
+Ainsi, si $X$ et $Y$ sont complexes, que $X$ est $p$-intégrable et $Y$ est $q$-intégrable, alors $XY$ est intégrable et on a :
+$$
+\mathbb{E}[XY] \leq \mathbb{E}[|X|^p]^{1/p} \mathbb{E}[|Y|^q]^{1/q}
+$$
+
+---
+
+## Inégalité de Jensen pour l'espérance
+
+Soit $X$ une variable aléatoire réelle intégrable, et $\varphi : \mathbb{R} \to \mathbb{R}$ une fonction convexe.
+
+Si $\mathbb{E}[|\varphi(X)|] < +\infty$, alors :
+$$    
+\varphi(\mathbb{E}[X]) \leq \mathbb{E}[\varphi(X)]
+$$
+
+---
+
+## Inégalité de Markov
+
+Soit $X$ une variable aléatoire réelle positive, $a > 0$, et $\varphi$ une fonction croissante de $\mathbb{R}_+$ dans $\mathbb{R}_+$ éventuellement nulle en 0 mais nulle part ailleurs. Alors :
+$$
+\mathbb{P}(X \geq a) \leq \frac{\mathbb{E}[\varphi(X)]}{\varphi(a)}
+$$
+
+---
+
+## Lemme de Fatou
+
+Soit $(X_n)_{n \geq 1}$ une suite de variables aléatoires réelles à valeurs dans $[0, +\infty]$, et soit $X = \liminf_{n \to +\infty} X_n$.
+
+Alors $X$ est une variable aléatoire réelle positive, et on a :
+$$
+\mathbb{E}[X] \leq \liminf_{n \to +\infty} \mathbb{E}[X_n]
+$$
+C'est-à-dire :
+$$
+\mathbb{E}[\liminf_{n \to +\infty} X_n] \leq \liminf_{n \to +\infty} \mathbb{E}[X_n]
+$$
+
+---
+
+## Lemmes de Borel-Cantelli
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité. Soit $(A_n)_{n \in \mathbb{N}}$ une suite d'événements.
+
+On définit l'événement $A^*$ : "une infinité de $A_n$ se produisent" par :
+$$A^* := \limsup_{n \to +\infty} A_n := \bigcap_{n \in \mathbb{N}} \bigcup_{k \geq n} A_k.$$
+Le terme limsup peut être interprété de la manière suivante :
+$$\mathbf{1}_{A^*} = \limsup_{n \to +\infty} \mathbf{1}_{A_n}.$$
+
+Si $\sum_{n \in \mathbb{N}} \mathbb{P}(A_n) < +\infty$, alors $\mathbb{P}(\limsup_{n \to +\infty} A_n) = 0$.
+
+Si $\sum_{n \in \mathbb{N}} \mathbb{P}(A_n) = +\infty$ et que les événements $(A_n)_{n \in \mathbb{N}}$ sont mutuellement indépendants sous $\mathbb{P}$, alors $\mathbb{P}(\limsup_{n \to +\infty} A_n) = 1$.
+
+---
+
+## Liminf et Limsup d'une suite d'événements
+
+Soit $(A_n)_{n \geq 1}$ une suite d'événements.
+
+$$
+\liminf_{n \to +\infty} A_n = \bigcup_{n=1}^{\infty} \bigcap_{k=n}^{\infty} A_k
+$$
+$$
+\limsup_{n \to +\infty} A_n = \bigcap_{n=1}^{\infty} \bigcup_{k=n}^{\infty} A_k
+$$
+
+On peut retrouver ces formules à l'aide des fonctions indicatrices. En effet, on a :
+$$
+\mathbf{1}_{\liminf_{n \to +\infty} A_n} = \liminf_{n \to +\infty} \mathbf{1}_{A_n}
+$$
+$$
+\mathbf{1}_{\limsup_{n \to +\infty} A_n} = \limsup_{n \to +\infty} \mathbf{1}_{A_n}
+$$
+
+$\limsup_{n \to +\infty} A_n$ correspond à l'événement "Une infinité de $A_n$ sont réalisés"
+
+$\liminf_{n \to +\infty} A_n$ correspond à l'événement "Tous les $A_n$ sont réalisés à partir d'un certain rang".
+
+---
+
+## Loi du 0-1 de Kolmogorov
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité. Soit $(\mathcal{G}_n)_{n \in \mathbb{N}}$ une suite de sous-tribus mutuellement indépendantes sous $\mathbb{P}$ de $\mathcal{F}$. Alors la tribu asymptotique $\mathcal{G}_\infty$ est $\mathbb{P}$-triviale.
+
+---
+
+## Moment absolu d'ordre $p$ d'une variable aléatoire
+
+Soit $X$ une variable aléatoire complexe, et $p > 0$. On définit le moment absolu d'ordre $p$ de $X$ par :
+$$
+\mathbb{E}[|X|^p] = \int_\Omega |X(\omega)|^p \, d\mathbb{P}(\omega)
+$$
+
+Si $\mathbb{E}[|X|^p] < +\infty$, on dit que $X$ est $p$-intégrable. et on définit son moment d'ordre $p$ par :
+$$
+\mathbb{E}[X^p] = \int_\Omega X(\omega)^p \, d\mathbb{P}(\omega)
+$$
+
+Pour $0<p<q$, si $X$ est $q$-intégrable, alors $X$ est $p$-intégrable et on a :
+$$
+\mathbb{E}[|X|^p]^{1/p} \leq \mathbb{E}[|X|^q]^{1/q}
+$$
+
+---
+
+## Sous-$\sigma$-additivité
+
+Soit $(\varOmega,\mathcal{F},\mathbb{P})$ un espace de probabilité et $(A_n)_{n \in \mathbb{N}}$ une suite d'événements. Alors, on a :
+$$\mathbb{P}\left(\bigcup_{n=1}^{\infty} A_n\right) \leq \sum_{n=1}^{\infty} \mathbb{P}(A_n)$$
+
+---
+
+## Sous-tribu $\mathcal{P}$-triviale
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité. Soit $\mathcal{P} \subset \mathcal{F}$ une sous-tribu de $\mathcal{F}$. On dit que $\mathcal{P}$ est $\mathbb{P}$-triviale si pour tout $A \in \mathcal{P}$, $\mathbb{P}(A) = 0$ ou $\mathbb{P}(A) = 1$.
+
+---
+
+## Théorème d'interversion somme et espérance
+
+Soit $(X_n)_{n \geq 1}$ une suite de variables aléatoires réelles positives, et soit $X = \sum_{n=1}^{+\infty} X_n$.
+Alors $X$ est une variable aléatoire réelle positive, et on a :
+$$
+\mathbb{E}[X] = \sum_{n=1}^{+\infty} \mathbb{E}[X_n]
+$$
+
+<details>
+<summary>Idée de preuve</summary>
+
+---
+
+Vérifier que $X$ est bien une variable aléatoire, puis appliquer le théorème de convergence monotone à la suite $(S_n)_{n \geq 1}$ définie par $S_n = \sum_{k=1}^{n} X_k$.
+
+</details>
+
+---
+
+## Théorème d'interversion somme et espérance $l^1$
+
+Soit $(X_n)_{n \geq 1}$ une suite de variables aléatoires complexes telles que $\sum_{n=1}^{+\infty} \mathbb{E}[|X_n|] < +\infty$.
+
+Alors :
+1. presque sûrement, la série $\sum_{n=1}^{+\infty} |X_n|$ converge
+2. Il existe une variable aléatoire complexe $Y$ telle que $Y = \sum_{n=1}^{+\infty} X_n$ presque sûrement
+3. $\mathbb{E}[Y] = \sum_{n=1}^{+\infty} \mathbb{E}[X_n]$
+4. $\mathbb{E}[|Y - \sum_{k=1}^{n} X_k|] \to 0$ lorsque $n \to +\infty$.
+
+On écrira malgré un léger abus de notation : 
+$$
+\mathbb{E}\left[\sum_{n=1}^{+\infty} X_n\right] = \sum_{n=1}^{+\infty} \mathbb{E}[X_n]
+$$
 
 ---
 
 ## Théorème de convergence dominée
 
-Soit $(f_n)_{n \in \mathbb{N}}$ une suite de fonctions $\mathcal{C}_{m}(I, \mathbb{C})$ où $I$ est un intervalle de $\mathbb{R}$.
-Supposons que :
+Soit $X$ et $(X_n)_{n \geq 1}$ des variables aléatoires complexes. On suppose :
+1. $X_n \to X$ presque sûrement.
+2. Il existe une variable aléatoire positive intégrable $Z$ telle que pour tout $n \geq 1$, $|X_n| \leq Z$ presque sûrement.
 
-1. La suite $(f_n)$ converge simplement sur $I$ vers une fonction $f$ continue par morceaux sur $I$.
-2. Il existe $\varphi \in \mathcal{C}_{m}(I, \mathbb{R}^+)$ intégrable sur $I$ telle que pour tout $n \in \mathbb{N}$ et tout $x \in I$, $|f_n(x)| \le \varphi(x)$.
-
-Alors $f$ et les $f_n$ sont intégrables sur $I$ et :
-$$\int_I f_n(t) dt \xrightarrow[n \to \infty]{} \int_I f(t) dt$$
-
----
-
-## Théorème de dérivation d'une intégrale à paramètre
-
-Soit $X$ et $I$ deux intervalles de $\mathbb{R}$. Soit $f : X \times I \to \mathbb{C}$ telle que :
-
-1. Pour tout $x \in X$, la fonction $t \mapsto f(x, t)$ est continue par morceaux et intégrable sur $I$.
-2. La fonction $f$ admet une dérivée partielle selon $x$, notée $\frac{\partial f}{\partial x}$, telle que :
-   - Pour tout $x \in X$, $t \mapsto \frac{\partial f}{\partial x}(x, t)$ est continue par morceaux sur $I$.
-   - Pour tout $t \in I$, $x \mapsto \frac{\partial f}{\partial x}(x, t)$ est continue sur $X$.
-3. Il existe $\varphi \in \mathcal{C}_{m}(I, \mathbb{R}^+)$ intégrable sur $I$ telle que pour tout $(x, t) \in X \times I$, $|\frac{\partial f}{\partial x}(x, t)| \le \varphi(t)$ (hypothèse de domination).
-
-Alors $F : x \mapsto \int_I f(x, t) dt$ est de classe $\mathcal{C}^1$ sur $X$ et :
-$$F'(x) = \int_I \frac{\partial f}{\partial x}(x, t) dt$$
+Alors les $X_n$ et $X$ sont intégrables, et on a :
+1. $\mathbb{E}[X_n] \to \mathbb{E}[X]$
+2. $\mathbb{E}[|X_n - X|] \to 0$.
 
 ---
 
-## Théorème de sommation L1
+## Théorème de convergence monotone pour l'espérance
 
-Soit $\sum f_n$ une série de fonctions de $\mathcal{C}_{m}(I, \mathbb{C})$.
-Supposons que :
+Soit $(X_n)_{n \geq 1}$ une suite de variables aléatoires réelles positives croissantes presque sûrement, et soit $X = \lim_{n \to +\infty} X_n$.
 
-1. $\sum f_n$ converge simplement vers $S \in \mathcal{C}_{m}(I, \mathbb{C})$.
-2. Chaque $f_n$ est intégrable sur $I$.
-3. $\sum\limits_{n=0}^{\infty} \int_I |f_n| < +\infty$.
-   Alors $S$ est intégrable sur $I$ et :
-   $$\int_I \left( \sum_{n=0}^{\infty} f_n(t) \right) dt = \sum\limits_{n=0}^{\infty} \int_I f_n(t) dt$$
+Alors $X$ est une variable aléatoire réelle positive, et on a :
+$$
+\mathbb{E}[X] = \lim_{n \to +\infty} \mathbb{E}[X_n]
+$$
 
 ---
 
-# Théorie des ensembles
+## Théorème de la classe monotone
 
-## Bon ordre
+Soit $E$ un ensemble, $P$ un $\pi$-système de parties de $E$ et $\mathcal{M}$ une classe monotone de parties de $E$ contenant $P$. Alors la tribu engendrée par $P$ est incluse dans $\mathcal{M}$, c'est-à-dire $\sigma(P) \subset \mathcal{M}$.
 
-Un ordre sur un ensemble $E$ est dit **bon** si toute partie non vide de $E$ possède un minimum.
+---
+
+## Théorème de représentation de Doob
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité, $(E, \mathcal{E})$ un espace mesurable, et $X : \Omega \to E$ une variable aléatoire. Soit $Y : \Omega \to \mathbb{R}$ $\sigma(X)$-mesurable.
+
+Alors il existe une fonction mesurable $\varphi : E \to \mathbb{R}$ telle que :
+$$
+Y = \varphi(X)
+$$
+
+Cas général : Soit $(X_i)_{1 \leq i \leq n}$ une famille de variables aléatoires définies sur $(\Omega, \mathcal{F}, \mathbb{P})$ et à valeurs dans des espaces mesurables $(E_i, \mathcal{E}_i)$. Soit $Y : \Omega \to \mathbb{R}$ $\sigma(X_i, 1 \leq i \leq n)$-mesurable.
+
+Alors il existe une fonction mesurable $\varphi : E_1 \times \cdots \times E_n \to \mathbb{R}$ telle que :
+$$
+Y = \varphi(X_1, \ldots, X_n)
+$$
+
+---
+
+## Tribu = $\pi$-système + classe monotone
+
+Une classe de parties d'un ensemble $E$ qui est à la fois un $\pi$-système et une classe monotone est une tribu sur $E$.
+
+---
+
+## Tribu asymptotique
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité. Soit $(\mathcal{G}_n)_{n \in \mathbb{N}}$ une suite de sous-tribus de $\mathcal{F}$. On définit la tribu asymptotique $(\mathcal{G}_\infty)_{n \in \mathbb{N}}$ par :
+
+$$\mathcal{G}_\infty = \bigcap_{n \in \mathbb{N}} \sigma(\bigcup_{k \geq n} \mathcal{G}_k).$$
+
+---
+
+## Tribu engendrée par une famille de variables aléatoires
+
+Soit $(X_i)_{i \in I}$ une famille de variables aléatoires définies sur $(\Omega, \mathcal{F}, \mathbb{P})$ et à valeurs dans des espaces mesurables $(E_i, \mathcal{E}_i)$. 
+
+La tribu engendrée par cette famille est la plus petite tribu $\sigma(X_i, i \in I)$ sur $\Omega$ telle que chaque $X_i$ soit mesurable. Elle est donnée par :
+$$
+\sigma(X_i, i \in I) = \sigma(\{X_i^{-1}(A) : A \in \mathcal{E}_i, i \in I\})
+$$
+
+---
+
+## Variable aléatoire
+
+Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace de probabilité, et $(E, \mathcal{E})$ un espace mesurable. Une variable aléatoire est une fonction mesurable $X : \Omega \to E$.
+
+---
+
+## Variance, lemme de König-Huygens et écart-type
+
+Soit $X$ une variable aléatoire réelle qui admet un moment d'ordre 2. On définit la variance de $X$ par :
+$$
+\text{Var}(X) = \mathbb{E}[(X - \mathbb{E}[X])^2]
+$$
+
+Le lemme de König-Huygens permet d'exprimer la variance en fonction du moment d'ordre 2 et de l'espérance :
+$$
+\text{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2
+$$
+
+L'écart-type de $X$ est défini par :
+$$
+\sigma(X) = \sqrt{\text{Var}(X)}
+$$
 
 ---
 
@@ -2528,6 +3473,22 @@ Dans un espace vectoriel normé, les deux dernières inclusions sont des égalit
 
 Soit $(E, \|\cdot\|)$ un espace vectoriel normé. $E$ est complet si et seulement si toute série absolument convergente d'éléments de $E$ est convergente dans $E$.
 C'est-à-dire, si pour toute suite $(u_n) \in E^{\mathbb{N}}$, la condition $\sum\limits_{n=0}^{\infty} \|u_n\| < \infty$ implique que la série $\sum u_n$ converge dans $E$.
+
+---
+
+## Caractérisation des composantes connexes
+
+Soit $X$ un espace topologique. Soit $(U_i)_{i \in I}$ une une partition de $X$. 
+
+Si les $U_i$ sont ouverts, alors les composantes connexes de $X$ sont exactement les $U_i$.
+
+Si les $U_i$ sont fermés et que $I$ est fini, alors les composantes connexes de $X$ sont exactement les $U_i$.
+
+---
+
+## Compacts en dimension finie
+
+Dans un espace vectoriel normé de dimension finie, les fermés bornés sont compacts.
 
 ---
 
@@ -2791,12 +3752,6 @@ Réciproquement, si $(f_n) \in \mathcal{C}^0([a,b])^\mathbb{N}$ converge uniform
 
 ---
 
-## Théorème de Borel-Lebesgue
-
-Dans un espace vectoriel normé de dimension finie, les fermés bornés sont compacts.
-
----
-
 ## Théorème de Heine
 
 Soit $f : E \to F$ une application continue d'un espace métrique compact $E$ dans un espace métrique $F$.
@@ -2815,7 +3770,7 @@ Propriété de Borel-Lebesgue $\iff$ Propriété de Bolzano-Weierstrass
 
 ## Théorème de Riesz
 
-Soit $(E, \|\cdot\|)$ un espace vectoriel normé sur $\mathbb{K}$. La boule unité fermée $B^f(0,1)$ est compacte si et seulement si $E$ est de dimension finie.
+Soit $(E, \|\cdot\|)$ un espace vectoriel normé sur $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$. La boule unité fermée $B^f(0,1)$ est compacte si et seulement si $E$ est de dimension finie.
 
 ---
 
@@ -2833,10 +3788,26 @@ Alors il existe une unique fonction continue $\tilde{f} : \overline{A} \to F$ te
 
 ---
 
+## Topologie
+
+Soit $E$ un ensemble et $\mathcal{T} \subset \mathcal{P}(E)$ une famille de parties de $E$. $\mathcal{T}$ est une topologie sur $E$ si elle satisfait les conditions suivantes :
+
+1. $\varnothing,E \in \mathcal{T}$
+2. $\mathcal{T}$ est stable par intersection finie (ou simple)
+3. $\mathcal{T}$ est stable par union quelconque
+
+---
+
 ## Topologie d'un espace vectoriel de dimension finie
 
 1. Tout espace vectoriel normé de dimension finie est complet.
 2. Tout sous-espace vectoriel de dimension finie d'un espace vectoriel normé est fermé.
+
+---
+
+## Topologie induite
+
+Soit $(E,\mathcal{T})$ un espace topologique et $A \subset E$. La topologie induite sur $A$ est la famille $\mathcal{T}_A = \{U \cap A \mid U \in \mathcal{T}\}$. On note $(A,\mathcal{T}_A)$ l'espace topologique induit.
 
 ---
 
