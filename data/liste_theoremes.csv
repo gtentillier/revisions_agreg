@@ -1,4 +1,4 @@
-id,nom_theoreme,chapitre,expression_LaTeX
+id,nom_theoreme,chapitre,expression_LaTeX,abandonné
 1,Théorème du rang,Algèbre linéaire,"Soient $E$ et $F$ deux espaces vectoriels sur un corps $\mathbb{k}$. Soit $u \in \mathcal{L}(E, F)$. Alors :
 $$u \text{ induit un isomorphisme } \bar{u} :{E}/{\text{Ker}(u)} \cong \text{Im}(u)$$
 
@@ -980,8 +980,8 @@ Ainsi, pour $n \ge 5$, le groupe symétrique $\mathfrak{S}_n$ n'admet aucun sous
 "147","Conjugaison d'un cycle par un élément de $\mathfrak{S}_n$","Groupes","Soit $\sigma \in \mathfrak{S}_n$ et $(i_1, i_2, \dots, i_k)$ un cycle de $\mathfrak{S}_n$. Alors :
 $$\sigma (i_1, i_2, \dots, i_k) \sigma^{-1} = (\sigma(i_1), \sigma(i_2), \dots, \sigma(i_k))$$"
 "148","Produit semi-direct","Groupes","Soient $N$ et $H$ deux groupes et $\rho : H \to \text{Aut}(N)$ un morphisme de groupes. Le produit semi-direct $N \rtimes_\rho H$ est le groupe dont l'ensemble sous-jacent est $N \times H$ muni de la loi :
-$$ (n, h) \cdot (n', h') = (n \rho(h)(n'), hh') $$"
-"149","Produit semi-direct par conjugaison","Groupes","Si $N$ est un sous-groupe distingué de $G$ et $H$ un sous-groupe de $G$ tels que $N \cap H = \{e\}$ et $G = NH$, alors $G$ est isomorphe au produit semi-direct de $N$ par $H$ pour l'action de conjugaison de $H$ sur $N$ : $\rho(h)(n) = hnh^{-1}$."
+$$ (n, h) \cdot (n', h') = (n \rho(h)(n'), hh') $$",oui
+"149","Produit semi-direct par conjugaison","Groupes","Si $N$ est un sous-groupe distingué de $G$ et $H$ un sous-groupe de $G$ tels que $N \cap H = \{e\}$ et $G = NH$, alors $G$ est isomorphe au produit semi-direct de $N$ par $H$ pour l'action de conjugaison de $H$ sur $N$ : $\rho(h)(n) = hnh^{-1}$.",oui
 "150","Quatre exemples de produits semi-directs","Groupes","1. **Le groupe symétrique $\mathfrak{S}_n$**
 <details>
 <summary>Voir plus</summary>

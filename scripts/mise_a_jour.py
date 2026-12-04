@@ -43,18 +43,31 @@ def mise_a_jour():
     suivi_revisions = load_csv(SUIVI_REVISIONS)
 
     suivi_ids = {row['id'] for row in suivi_revisions}
+    abandoned_ids = {
+        row['id']
+        for row in liste_theoremes
+        if (row.get('abandonné') or '').strip().lower() == 'oui'
+    }
     today = datetime.now()
 
     # Etape 1: Ajouter nouveaux théorèmes
     for row in liste_theoremes:
         if row['id'] not in suivi_ids:
-            days = espacement.get("days_knowledge_1/10", 1)
-            next_date = today + timedelta(days=days)
-            new_row = {"id": row['id'], "nom_théorème": row['nom_theoreme'], "chapitre": row['chapitre'], "niveau_acquisition": 1, "date_revision": next_date.strftime("%d/%m/%Y"), "succès": ""}
+            if row['id'] in abandoned_ids:
+                date_rev = "∞"
+            else:
+                days = espacement.get("days_knowledge_1/10", 1)
+                next_date = today + timedelta(days=days)
+                date_rev = next_date.strftime("%d/%m/%Y")
+            new_row = {"id": row['id'], "nom_théorème": row['nom_theoreme'], "chapitre": row['chapitre'], "niveau_acquisition": 1, "date_revision": date_rev, "succès": ""}
             suivi_revisions.append(new_row)
 
     # Etape 2: Traiter les succès/échecs
     for row in suivi_revisions:
+        if row['id'] in abandoned_ids:
+            row['date_revision'] = "∞"
+            row['succès'] = ""
+            continue
         succes = row['succès'].strip().lower()
         if succes:
             if succes not in ['oui', 'non']:
@@ -80,6 +93,8 @@ def mise_a_jour():
     # Order: date_revision ASC, then random within same date
 
     def parse_date(d_str):
+        if d_str == "∞":
+            return datetime.max
         return datetime.strptime(d_str, "%d/%m/%Y")
 
     # To ensure random order within same date, we first shuffle the whole list
@@ -152,9 +167,11 @@ def write_revisions_md(suivi_revisions, liste_theoremes):
     today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
 
     def parse_date(d_str):
+        if d_str == "∞":
+            return datetime.max
         return datetime.strptime(d_str, "%d/%m/%Y")
 
-    to_revise = [row for row in suivi_revisions if parse_date(row['date_revision']) <= today]
+    to_revise = [row for row in suivi_revisions if row['date_revision'] != "∞" and parse_date(row['date_revision']) <= today]
     total_theoremes = len(suivi_revisions)
 
     # Map id to LaTeX
