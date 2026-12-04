@@ -22,6 +22,7 @@ Groupes :
 - isomorphisme entre GLn(C) et GLm(C) ssi n=m (Algèbre linéaire page 6,2)
 
 Algèbre linéaire :
+- continuité du rayon spectrale et propriétés (cf cours analyse numérique page 1) + propriété que si une suite de polynôme de degré n converge coefficient par coefficient vers un polynôme de degré n, alors pour toute suite de racines de ces polynômes, la distance d'un élément de la suite à l'ensemble des racines du polynôme limite tend vers 0.
 - commutant d’un endomorphisme C(f) = K[f] si f diagonalisable, pareil bicommutant
 - cayley hamilton avec la comatrice
 - identité de sylvester et formule de Binet-Cauchy
@@ -47,7 +48,7 @@ Analyse complexe :
 à trier :
 - Cauchy-Schwartz avec plusieurs preuves
 - connexité de GLn(C) avec l’exponentielle
-- surjection de la projection de SLn(Z) dans SLn(Z/pZ) (cours algèbre linéaire, page 6,1
+- surjection de la projection de SLn(Z) dans SLn(Z/pZ) (cours algèbre linéaire, page 6,1)
 - théorème de frobenius-zolotarev et application (génial, recasable) poly algèbre linéaire, page 32 fin de page
 - géométrie : théorème du confinement
 - suites récurrentes : fonctions complexes -> ensemble de Julia ou de Mandelbrot
