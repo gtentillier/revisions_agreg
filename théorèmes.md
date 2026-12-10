@@ -694,9 +694,8 @@ Soit $n \in \mathbb{N}^*$.
 2. Le groupe $GL_n(\mathbb{R})$ possède exactement deux composantes connexes par arcs :
    - $GL_n^+(\mathbb{R}) = \{M \in GL_n(\mathbb{R}) \mid \det(M) > 0\}$, qui contient la matrice identité $I_n$.
    - $GL_n^-(\mathbb{R}) = \{M \in GL_n(\mathbb{R}) \mid \det(M) < 0\}$.
-     En particulier, $GL_n(\mathbb{R})$ n'est pas connexe.
 
----
+En particulier, $GL_n(\mathbb{R})$ n'est pas connexe.
 
 </details>
 
@@ -983,7 +982,7 @@ Soit $f : [0, +\infty[ \to \mathbb{R}$ une fonction continue, positive et décro
 - La série $\sum\limits_{n \ge 0} f(n)$ et l'intégrale $\int_0^{+\infty} f(t) \, dt$ sont de même nature.
 - Si elles divergent, alors :
   $$
-  \sum_{k=0}^n f(k) \sim_{n \to \infty} \int_0^n f(t) \, dt
+  \sum_{k=0}^n f(k) \underset{n \to +\infty}{\sim} \int_0^n f(t) \, dt
   $$
 - De plus, la suite $\left(\sum\limits_{k=0}^n f(k) - \int_0^n f(t) \, dt\right)_{n \in \mathbb{N}}$ converge vers une limite finie.
 
@@ -1094,14 +1093,14 @@ $$f(a+h) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!} h^k + o(h^n)$$
 Soient $f : [a, b[ \to \mathbb{R}$ et $g : [a, b[ \to \mathbb{R}^+$ deux fonctions continues par morceaux, où $b \in \mathbb{R} \cup \{+\infty\}$.
 
 - **Si $g$ est intégrable sur $[a, b[$** :
-  - Si $f(x) = O(g(x))$ au voisinage de $b$, alors $\int_x^b f(t) \, dt = O\left(\int_x^b g(t) \, dt\right)$.
-  - Si $f(x) = o(g(x))$ au voisinage de $b$, alors $\int_x^b f(t) \, dt = o\left(\int_x^b g(t) \, dt\right)$.
-  - Si $f(x) \sim g(x)$ au voisinage de $b$, alors $\int_x^b f(t) \, dt \sim \int_x^b g(t) \, dt$.
+  - Si $f(x) = O(g(x))$ au voisinage de $b$, alors $\int_x^b f(t) \, dt = \underset{x \to b}{O}\left(\int_x^b g(t) \, dt\right)$.
+  - Si $f(x) = o(g(x))$ au voisinage de $b$, alors $\int_x^b f(t) \, dt = \underset{x \to b}{o}\left(\int_x^b g(t) \, dt\right)$.
+  - Si $f(x) \sim g(x)$ au voisinage de $b$, alors $\int_x^b f(t) \, dt \underset{x \to b}{\sim} \int_x^b g(t) \, dt$.
 
 - **Si $g$ n'est pas intégrable sur $[a, b[$** :
-  - Si $f(x) = O(g(x))$ au voisinage de $b$, alors $\int_a^x f(t) \, dt = O\left(\int_a^x g(t) \, dt\right)$.
-  - Si $f(x) = o(g(x))$ au voisinage de $b$, alors $\int_a^x f(t) \, dt = o\left(\int_a^x g(t) \, dt\right)$.
-  - Si $f(x) \sim g(x)$ au voisinage de $b$, alors $\int_a^x f(t) \, dt \sim \int_a^x g(t) \, dt$.
+  - Si $f(x) = O(g(x))$ au voisinage de $b$, alors $\int_a^x f(t) \, dt = \underset{x \to b}{O}\left(\int_a^x g(t) \, dt\right)$.
+  - Si $f(x) = o(g(x))$ au voisinage de $b$, alors $\int_a^x f(t) \, dt = \underset{x \to b}{o}\left(\int_a^x g(t) \, dt\right)$.
+  - Si $f(x) \sim g(x)$ au voisinage de $b$, alors $\int_a^x f(t) \, dt \underset{x \to b}{\sim} \int_a^x g(t) \, dt$.
 
 ---
 
@@ -1162,17 +1161,17 @@ Soit $(u_n)_{n \in \mathbb{N}}$ une suite réelle bornée. On définit :
 - La **limite supérieure** de la suite $(u_n)$ par :
 
   $$
-  \limsup_{n \to \infty} u_n = \lim_{n \to \infty} \left( \sup_{k \ge n} u_k \right)
+  \underset{n \to \infty}{\limsup} (u_n) = \lim_{n \to \infty} \left( \sup_{k \ge n} u_k \right)
   $$
 
 - La **limite inférieure** de la suite $(u_n)$ par :
   $$
-  \liminf_{n \to \infty} u_n = \lim_{n \to \infty} \left( \inf_{k \ge n} u_k \right)
+  \underset{n \to \infty}{\liminf} (u_n) = \lim_{n \to \infty} \left( \inf_{k \ge n} u_k \right)
   $$
 
-On les note respectivement $\overline{\lim}_{n \to \infty} u_n$ et $\underline{\lim}_{n \to \infty} u_n$.
+On les note respectivement $\underset{n \to \infty}{\overline{\lim}} u_n$ et $\underset{n \to \infty}{\underline{\lim}} u_n$.
 
-La suite $(u_n)$ converge dans $\mathbb{R}$ si et seulement si $\limsup_{n \to \infty} u_n = \liminf_{n \to \infty} u_n$.
+La suite $(u_n)$ converge dans $\mathbb{R}$ si et seulement si $\underset{n \to \infty}{\limsup} (u_n) = \underset{n \to \infty}{\liminf} (u_n)$.
 
 ---
 
@@ -1209,14 +1208,14 @@ $$\sin(x) = \frac{2u}{1+u^2}, \quad \cos(x) = \frac{1-u^2}{1+u^2}, \quad dx = \f
 Soient $(u_n)$ une suite réelle et $(v_n)$ une suite de réels positifs.
 
 - **Cas où la série $\sum v_n$ converge** :
-  - Si $u_n = O(v_n)$, alors $\sum\limits_{k=n+1}^{\infty} u_k = O\left(\sum\limits_{k=n+1}^{\infty} v_k\right)$.
-  - Si $u_n = o(v_n)$, alors $\sum\limits_{k=n+1}^{\infty} u_k = o\left(\sum\limits_{k=n+1}^{\infty} v_k\right)$.
-  - Si $u_n \sim v_n$, alors $\sum\limits_{k=n+1}^{\infty} u_k \sim \sum\limits_{k=n+1}^{\infty} v_k$.
+  - Si $u_n = O(v_n)$, alors $\sum\limits_{k=n+1}^{\infty} u_k = \underset{n \to \infty}{O}\left(\sum\limits_{k=n+1}^{\infty} v_k\right)$.
+  - Si $u_n = o(v_n)$, alors $\sum\limits_{k=n+1}^{\infty} u_k = \underset{n \to \infty}{o}\left(\sum\limits_{k=n+1}^{\infty} v_k\right)$.
+  - Si $u_n \sim v_n$, alors $\sum\limits_{k=n+1}^{\infty} u_k \underset{n \to \infty}{\sim} \sum\limits_{k=n+1}^{\infty} v_k$.
 
 - **Cas où la série $\sum v_n$ diverge** :
-  - Si $u_n = O(v_n)$, alors $\sum\limits_{k=0}^{n} u_k = O\left(\sum\limits_{k=0}^{n} v_k\right)$.
-  - Si $u_n = o(v_n)$, alors $\sum\limits_{k=0}^{n} u_k = o\left(\sum\limits_{k=0}^{n} v_k\right)$.
-  - Si $u_n \sim v_n$, alors $\sum\limits_{k=0}^{n} u_k \sim \sum\limits_{k=0}^{n} v_k$.
+  - Si $u_n = O(v_n)$, alors $\sum\limits_{k=0}^{n} u_k = \underset{n \to \infty}{O}\left(\sum\limits_{k=0}^{n} v_k\right)$.
+  - Si $u_n = o(v_n)$, alors $\sum\limits_{k=0}^{n} u_k = \underset{n \to \infty}{o}\left(\sum\limits_{k=0}^{n} v_k\right)$.
+  - Si $u_n \sim v_n$, alors $\sum\limits_{k=0}^{n} u_k \underset{n \to \infty}{\sim} \sum\limits_{k=0}^{n} v_k$.
 
 ---
 
@@ -2650,6 +2649,30 @@ Un ensemble $E$ est dit dénombrable s'il existe une injection de $E$ dans $\mat
 
 ---
 
+## Espace $L^p$
+
+Soit $p \in [1, +\infty]$, $(X, \mathcal{A}, \mu)$ un espace mesuré et $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$.
+
+On définit l'espace $\mathcal{L}^p(X, \mathcal{A}, \mu) = \mathcal{L}^p(X) = \mathcal{L}^p(\mu)$ comme l'ensemble des fonctions mesurables $f: X \to \mathbb{K}$ telles que :
+
+Si $p < +\infty$ :
+$$
+\|f\|_p = \left( \int_X |f|^p \, d\mu \right)^{1/p} < +\infty
+$$
+
+Si $p = +\infty$ :
+$$
+\|f\|_\infty = \inf\{M \geq 0 : |f| \leq M \text{ p.s.}\} < +\infty
+$$
+
+En quotientant $\mathcal{L}^p(X)$ par le sous-espace $N = \{f \in \mathcal{L}^p(X) : f = 0 \text{ p.s.}\}$, on obtient l'espace $L^p(X)$.
+
+$(L^p(X), \|\cdot\|_p)$ est un espace de Banach, c'est -à-dire un espace vectoriel normé complet.
+
+De plus, si $X$ est de mesure finie, on a l'inclusion $L^q(X) \subset L^p(X)$ pour tout $1 \leq p \leq q \leq +\infty$.
+
+---
+
 ## Fonctions boréliennes
 
 Soit $(E, d)$ et $(F, d')$ deux espaces métriques. Une application $f : E \to F$ est dite borélienne si elle est mesurable par rapport aux tribus boréliennes de $E$ et $F$, c'est-à-dire si pour tout ouvert $O \subset F$, on a $f^{-1}(O) \in \mathcal{B}(E)$.
@@ -2673,6 +2696,27 @@ Soit $(E, \mathcal{A})$ et $(F, \sigma(\mathcal{C}))$ deux espaces mesurables, e
 $s : (E, \mathcal{A}) \to (\mathbb{R}, {\mathcal{B(\mathbb{R})}})$ est dite étagée si elle est mesurable et prend un nombre fini de valeurs.
 
 Pour tout $f : (E, \mathcal{A}) \to (\mathbb{R}, {\mathcal{B(\mathbb{R})}})$ mesurable positive, il existe une suite croissante de fonctions étagées positives $(s_n)$ telle que $s_n \to f$ simplement.
+
+---
+
+## Formule de changement de variable
+
+Soit $U, V$ deux ouverts de $\mathbb{R}^n$ et $\varphi: U \to V$ un $C^1$-difféomorphisme. 
+
+En notant $J_\varphi(x)$ le jacobien de $\varphi$ en $x$, c'est à dire :
+
+$$
+J_\varphi(x) = \det(D\varphi(x)) = \det\left(\frac{\partial \varphi_i}{\partial x_j}(x)\right)_{1 \leq i,j \leq n}
+$$
+
+Alors pour toute fonction borélienne $f: V \to \mathbb{C}$, on a :
+
+Si $f \geq 0$ ou $f \in L^1(V)$, alors
+$$
+\int_V f(y) \, dy = \int_U f(\varphi(x)) |J_\varphi(x)| \, dx
+$$
+
+De plus, $f \in L^1(V)$ si et seulement si $f \circ \varphi \cdot |J_\varphi| \in L^1(U)$, et dans ce cas, l'égalité précédente est vérifiée.
 
 ---
 
@@ -2730,6 +2774,21 @@ a b \leq \frac{a^p}{p} + \frac{b^q}{q}.
 $$
 
 </details>
+
+---
+
+## Inégalité de Jensen
+
+Soit $(X, \mathcal{A}, \mu)$ un espace mesuré de mesure 1 (espace de probabilités), $f: X \to I$ une fonction intégrable et $\varphi: I \to \mathbb{R}$ convexe.
+
+Alors $\int_X f \, d\mu \in I$, et on a l'inégalité de Jensen :
+$$
+\varphi\left(\int_X f \, d\mu\right) \leq \int_X \varphi(f) \, d\mu
+$$
+
+où le membre de droite vaut potentiellement $+\infty$.
+
+Pour simplifier, on peut supposer que $\varphi \circ f$ est intégrable, auquel cas l'inégalité est vérifiée avec des valeurs finies.
 
 ---
 
