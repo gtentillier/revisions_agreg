@@ -1738,7 +1738,9 @@ Un corps $K$ est dit **algébriquement clos** si tout polynôme non constant $P 
 
 ## Corps de décomposition
 
-Le corps de décomposition d'un polynôme $P \in K[X]$ est la plus petite (pour l'inclusion) extension de corps $L/K$ telle que $P$ est scindé sur $L$.
+Le corps de décomposition d'un polynôme $P \in K[X]$ est la plus petite extension de corps $L/K$ telle que $P$ est scindé sur $L$.
+
+Plus précisément, $L = K(\alpha_1, \ldots, \alpha_n)$ où $\alpha_1, \ldots, \alpha_n$ sont les racines de $P$ dans $L$ (hypothèse de minimalité).
 
 Tout polynôme $P \in K[X]$ admet un corps de décomposition $K_P$, et $[K_P : K] \leq \deg(P)!$
 
@@ -1753,6 +1755,20 @@ Soit $K$ un corps et $P \in K[X]$ un polynôme unitaire irréductible de degré 
 Alors $K[X]/(P)$ est un corps de rupture de $P$ sur $K$, et on a $[K[X]/(P) : K] = n$.
 
 En effet, si $x$ est l'image de $X$ dans $K[X]/(P)$, alors $P(x) = 0$ et $\{1, x, \dots, x^{n-1}\}$ est une base de $K[X]/(P)$ sur $K$.
+
+---
+
+## Corps de rupture
+
+Un corps de rupture d'un polynôme $P \in K[X]$ irréductible est une extension de corps $L/K$ minimale sur laquelle $P$ a une racine.
+
+Autrement dit, $L = K(\alpha)$ où $\alpha$ est une racine de $P$ dans $L$.
+
+Tout polynôme irréductible $P \in K[X]$ admet un corps de rupture $K_P$ et $[K_P : K] = \deg(P)$.
+
+De plus, deux corps de rupture $K(\alpha_1)$ et $K(\alpha_2)$ sont isomorphes comme $K$-algèbres, et il existe un unique isomorphisme de $K$-algèbre $\varphi : K(\alpha_1) \to K(\alpha_2)$ tel que $\varphi(\alpha_1) = \alpha_2$.
+
+On pourrait parler d'un corps de rupture pour un polynôme non irréductible, mais il n'est pas unique à isomorphisme de $K$-algèbre près, et on ne peut pas maîtriser son degré sur $K$, deux corps de rupture pourraient d'ailleurs être de degrés différents.
 
 ---
 
