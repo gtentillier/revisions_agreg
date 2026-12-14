@@ -1452,7 +1452,7 @@ $$P_{B \to B'} = \begin{pmatrix} [e_1]_{B'} & [e_2]_{B'} & \cdots & [e_n]_{B'} \
 
 De plus, $P_{B', B}^{-1} = P_{B, B'}$.
 "
-"199","Formule de changement de base","Algèbre linéaire","Soit $u in \mathcal{L}(E,F)$ et soient $B$ et $B'$ deux bases de $E$, et $C$ et $C'$ deux bases de $F$. Alors, on a la formule de changement de base suivante :
+"199","Formule de changement de base","Algèbre linéaire","Soit $u \in \mathcal{L}(E,F)$ et soient $B$ et $B'$ deux bases de $E$, et $C$ et $C'$ deux bases de $F$. Alors, on a la formule de changement de base suivante :
 
 $$\operatorname{Mat}_{C',B'}(u) = P_{C \to C'} \operatorname{Mat}_{C,B}(u) P_{B' \to B} = P_{C',C} \operatorname{Mat}_{C,B}(u) P_{B,B'}$$"
 "200","Matrices équivalentes et caractérisation du rang","Algèbre linéaire","Deux matrices $A$ et $B \in \mathcal{M}_{n,p}(\mathbb{K})$ sont dites équivalentes si et seulement s'il existe deux matrices inversibles $P \in \operatorname{GL}_n(\mathbb{K})$ et $Q \in \operatorname{GL}_p(\mathbb{K})$ telles que $B = PAQ$.
@@ -2243,3 +2243,29 @@ Tout polynôme irréductible $P \in K[X]$ admet un corps de rupture $K_P$ et $[K
 De plus, deux corps de rupture $K(\alpha_1)$ et $K(\alpha_2)$ sont isomorphes comme $K$-algèbres, et il existe un unique isomorphisme de $K$-algèbre $\varphi : K(\alpha_1) \to K(\alpha_2)$ tel que $\varphi(\alpha_1) = \alpha_2$.
 
 On pourrait parler d'un corps de rupture pour un polynôme non irréductible, mais il n'est pas unique à isomorphisme de $K$-algèbre près, et on ne peut pas maîtriser son degré sur $K$, deux corps de rupture pourraient d'ailleurs être de degrés différents."
+"327","Inégalité de Hadamard","Espaces vectoriels normés","Soit $A \in M_n(\mathbb{C})$. On écrit $A = (C_1, \ldots, C_n)$ où $C_i$ est la $i$-ème colonne de $A$. Alors on a l'inégalité suivante :
+
+$$
+|\det(A)| \leq \prod_{i=1}^{n} \|C_i\|_2
+$$
+
+<details>
+<summary>Idée de preuve</summary>
+
+---
+
+1. Orthogonaliser les colonnes de $A$ par la méthode de Gram-Schmidt.
+
+On obtient des vecteurs colonnes orthogonaux $C_1', \ldots, C_n'$ avec $\|C_i'\|_2 \leq \|C_i\|_2$ pour tout $i$, car ce sont les projetés orthogonaux des colonnes originales.
+
+En effet : $C_i' = \pi_{F_i}(C_i)$ avec $F_i = \text{Vect}(C_1, \ldots, C_{i-1})^{\perp}$.
+
+$C_i = C_i - \pi_{F_i}(C_i) + \pi_{F_i}(C_i) \in F_i^{\perp} \oplus F_i$
+
+d'où $\|C_i\|_2^2 = \|C_i - \pi_{F_i}(C_i)\|_2^2 + \|\pi_{F_i}(C_i)\|_2^2 \geq \|C_i - \pi_{F_i}(C_i)\|_2^2 = \|C_i'\|_2^2$.
+
+2. Calculer le déterminant de la matrice orthogonalisée $A' = (C_1', \ldots, C_n')$ en passant par $A^*A$ :
+
+$|\det(A')| = \sqrt{\det(A^*A)} = \prod_{i=1}^{n} \|C_i'\|_2 \leq \prod_{i=1}^{n} \|C_i\|_2$ (déterminant d'une matrice diagonale)
+
+</details>"

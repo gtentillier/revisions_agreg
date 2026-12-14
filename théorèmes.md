@@ -246,7 +246,7 @@ $$\dim(F + G) = \dim(F) + \dim(G) - \dim(F \cap G)$$
 
 ## Formule de changement de base
 
-Soit $u in \mathcal{L}(E,F)$ et soient $B$ et $B'$ deux bases de $E$, et $C$ et $C'$ deux bases de $F$. Alors, on a la formule de changement de base suivante :
+Soit $u \in \mathcal{L}(E,F)$ et soient $B$ et $B'$ deux bases de $E$, et $C$ et $C'$ deux bases de $F$. Alors, on a la formule de changement de base suivante :
 
 $$\operatorname{Mat}_{C',B'}(u) = P_{C \to C'} \operatorname{Mat}_{C,B}(u) P_{B' \to B} = P_{C',C} \operatorname{Mat}_{C,B}(u) P_{B,B'}$$
 
@@ -2078,6 +2078,37 @@ $$\sum_{i=0}^{\infty} |\langle x, e_i \rangle|^2 = \|x\|^2$$
 ---
 
 Le membre de gauche est la limite de la norme au carré du projeté orthogonal de $x$ sur $\operatorname{Vect}(e_1, \ldots, e_n)$.
+
+</details>
+
+---
+
+## Inégalité de Hadamard
+
+Soit $A \in M_n(\mathbb{C})$. On écrit $A = (C_1, \ldots, C_n)$ où $C_i$ est la $i$-ème colonne de $A$. Alors on a l'inégalité suivante :
+
+$$
+|\det(A)| \leq \prod_{i=1}^{n} \|C_i\|_2
+$$
+
+<details>
+<summary>Idée de preuve</summary>
+
+---
+
+1. Orthogonaliser les colonnes de $A$ par la méthode de Gram-Schmidt.
+
+On obtient des vecteurs colonnes orthogonaux $C_1', \ldots, C_n'$ avec $\|C_i'\|_2 \leq \|C_i\|_2$ pour tout $i$, car ce sont les projetés orthogonaux des colonnes originales.
+
+En effet : $C_i' = \pi_{F_i}(C_i)$ avec $F_i = \text{Vect}(C_1, \ldots, C_{i-1})^{\perp}$.
+
+$C_i = C_i - \pi_{F_i}(C_i) + \pi_{F_i}(C_i) \in F_i^{\perp} \oplus F_i$
+
+d'où $\|C_i\|_2^2 = \|C_i - \pi_{F_i}(C_i)\|_2^2 + \|\pi_{F_i}(C_i)\|_2^2 \geq \|C_i - \pi_{F_i}(C_i)\|_2^2 = \|C_i'\|_2^2$.
+
+2. Calculer le déterminant de la matrice orthogonalisée $A' = (C_1', \ldots, C_n')$ en passant par $A^*A$ :
+
+$|\det(A')| = \sqrt{\det(A^*A)} = \prod_{i=1}^{n} \|C_i'\|_2 \leq \prod_{i=1}^{n} \|C_i\|_2$ (déterminant d'une matrice diagonale)
 
 </details>
 
