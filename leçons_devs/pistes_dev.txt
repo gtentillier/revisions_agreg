@@ -42,7 +42,7 @@ Algèbre linéaire :
 - GLn(R) a deux composantes connexes par arcs, avec décomposition polaire et exercice 11 TD feuille 2. GLn(C) n’en a qu’une (on les relie à In, via la trigonalisation, où directement en essayant avec un segment, et en se décalant si on croise des 1/1-vp). décomposition polaire généralisée de GLn(R) à Mn(R) par densité de GLn(R) et compacité de On(R)
 
 Porduit scalaire :
-- Inégalité d'Hadamard avec application calcul modulaire option B
+- Inégalité d'Hadamard avec application calcul modulaire option B, et interprétation géométrique volume
 
 Analyse complexe :
 - théorème de picard

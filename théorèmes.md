@@ -964,6 +964,65 @@ Toute fonction polynomiale non constante à coefficients complexes admet au moin
 
 ---
 
+# Analyse numérique
+
+## Inégalité de Hadamard
+
+Soit $A \in M_n(\mathbb{C})$. On écrit $A = (C_1, \ldots, C_n)$ où $C_i$ est la $i$-ème colonne de $A$. Alors on a l'inégalité suivante :
+
+$$
+|\det(A)| \leq \prod_{i=1}^{n} \|C_i\|_2
+$$
+
+<details>
+<summary>Idée de preuve</summary>
+
+---
+
+1. Orthogonaliser les colonnes de $A$ par la méthode de Gram-Schmidt.
+
+On obtient des vecteurs colonnes orthogonaux $C_1', \ldots, C_n'$ avec $\|C_i'\|_2 \leq \|C_i\|_2$ pour tout $i$, car ce sont les projetés orthogonaux des colonnes originales.
+
+En effet : $C_i' = \pi_{F_i}(C_i)$ avec $F_i = \text{Vect}(C_1, \ldots, C_{i-1})^{\perp}$.
+
+$C_i = C_i - \pi_{F_i}(C_i) + \pi_{F_i}(C_i) \in F_i^{\perp} \oplus F_i$
+
+d'où $\|C_i\|_2^2 = \|C_i - \pi_{F_i}(C_i)\|_2^2 + \|\pi_{F_i}(C_i)\|_2^2 \geq \|C_i - \pi_{F_i}(C_i)\|_2^2 = \|C_i'\|_2^2$.
+
+2. Calculer le déterminant de la matrice orthogonalisée $A' = (C_1', \ldots, C_n')$ en passant par $A^*A$ :
+
+$|\det(A')| = \sqrt{\det(A^*A)} = \prod_{i=1}^{n} \|C_i'\|_2 \leq \prod_{i=1}^{n} \|C_i\|_2$ (déterminant d'une matrice diagonale)
+
+</details>
+
+---
+
+## Rayon spectral
+
+Soit $A \in M_n(\mathbb{C})$. Le rayon spectral de $A$, noté $\rho(A)$, est défini comme le maximum des valeurs absolues des valeurs propres de $A$ :
+$$  \rho(A) = \max \{ |\lambda| : \lambda \text{ est une valeur propre de } A \}.$$
+
+$\operatorname{N}$ désigne une norme subordonnée à une norme quelconque sur $\mathbb{C}^n$.<br>
+
+On a les propriétés suivantes :
+1. $\rho(A) \leq \operatorname{N}(A)$
+2. $\forall \epsilon > 0, \exists \text{ une norme subordonnée } \operatorname{N}_{A,\epsilon} \text{ telle que } \rho(A) \leq \operatorname{N}_{A,\epsilon}(A) < \rho(A) + \epsilon.$
+3. $A^k \to 0$ quand $k \to \infty$ ssi $\rho(A) < 1$.
+4. $\operatorname{N}(A^k)^{1/k} \to \rho(A)$ quand $k \to \infty$.
+
+---
+
+## Théorème de Gershgorin
+
+Soit $A \in M_n(\mathbb{C})$. On peut localiser les valeurs propres de $A$ de la façon suivantes :
+
+$$ r_i = \sum_{j \neq i} |a_{ij}|, \quad D_i = D(a_{ii}, r_i)$$
+
+Alors
+$$ \operatorname{Sp}(A) \subseteq \bigcup_{i=1}^{n} D_i.$$
+
+---
+
 # Analyse réelle
 
 ## Caractérisation des sous-groupes de $(\mathbb{R}, +)$
@@ -1697,12 +1756,33 @@ Un élément $x \in A$ est **inversible** s'il existe $y \in A$ tel que $xy = yx
 
 # Corps
 
+## Anneau factoriel
+
+Soit $A$ un anneau intègre. On dit que $A$ est factoriel si tout élément non nul de $A$ s'écrit de manière unique à un inversible près comme un produit fini d'éléments irréductibles.
+
+La propriété d'unicité est équivalente au lemme de Gauss : si $p$ est irréductible et $p \mid ab$, alors $p \mid a$ ou $p \mid b$.
+
+Les assertions suivantes sont équivalentes :
+1. $A$ est factoriel
+2. $A[X]$ est factoriel.
+3. $A[X_1, \ldots, X_n]$ est factoriel pour tout $n \geq 1$.
+
+---
+
 ## Caractérisation des extensions algébriques de type fini
 
 Soit $L/K$ une extension de corps. Alors les conditions suivantes sont équivalentes :
 
 1. $L/K$ est algébrique et de type fini.
 2. $L/K$ est finie, c'est-à-dire que $[L : K] < \infty$.
+
+---
+
+## Caractérisation polynôme à racines simples
+
+Soit $A$ un anneau commutatif, et $P \in A[X]$ un polynôme. Sous réserve d'existence du PGCD, on a l'équivalence suivante :
+1. $P$ est à racines simples
+2. PGCD$(P, P') = 1$.
 
 ---
 
@@ -1719,6 +1799,15 @@ Si $n \geq 1$, alors $n \geq 2$ car $\varphi(1) = 1_{K} \neq 0_{K}$, et $Z/n\mat
 ## Clôture algébrique
 
 Une extension de corps $L/K$ est une **clôture algébrique** de $K$ si $L$ est algébriquement clos et si $L/K$ est algébrique.
+
+---
+
+## Clôture algébrique de $\mathbb{F}_p$
+
+Soit $p$ un nombre premier.
+$$
+\overline{\mathbb{F}_p} = \bigcup_{n \geq 1} \mathbb{F}_{p^{n!}}
+$$
 
 ---
 
@@ -1780,6 +1869,44 @@ En particulier, un corps fini est parfait.
 
 ---
 
+## Critère d'Eisenstein
+
+Soit $A$ un anneau factoriel, $f = \sum_{i=0}^n a_i X^i \in A[X]$ de degré $n \geq 1$ et $p$ un élément irréductible de $A$.
+
+Si les trois conditions suivantes sont vérifiées, alors f est irréductible dans $K[X]$ :
+1. $p \mid a_i$ pour tout $i < n$.
+2. $p \nmid a_n$.
+3. $p^2 \nmid a_0$.
+
+De plus, si $f$ est primitif, alors $f$ est irréductible dans $A[X]$.
+
+---
+
+## Ecriture en irréductible de $X^{q^n} - X$ dans $\mathbb{F}_q[X]$
+
+Soit $q = p^n$ et $m \geq 1$. Alors, on a l'égalité suivante dans $\mathbb{F}_q[X]$ :
+$$
+X^{q^m} - X = \prod_{d \mid m} \prod_{f \in \mathcal{I}_d} f
+$$
+où $\mathcal{I}_d$ est l'ensemble des polynômes irréductibles de degré $d$ sur $\mathbb{F}_q$.
+
+---
+
+## Existence d'un PPCM et d'un PGCD
+
+Soit $A$ un anneau intègre, $a, b \in A \setminus\{0\}$,
+
+S'il existe un PPCM de $a$ et $b$, alors il existe un PGCD de $a$ et $b$ et on a l'égalité suivante à un inversible près :
+$$
+\text{PPCM}(a, b) \cdot \text{PGCD}(a, b) = a \cdot b
+$$
+
+La réciproque est fausse, exemple : $K[X^2, X^3]$ avec $K$ un corps.
+
+Dans un anneau factoriel, tout couple d'éléments non nuls admet un PPCM et un PGCD.
+
+---
+
 ## Extension de corps
 
 Soit $K, L$ deux corps. On dit que $L$ est une extension du corps $K$, ou $L/K$ est une extension de corps ssi :
@@ -1799,6 +1926,35 @@ Soit $L/K$ une extension de corps. On dit que $L/K$ est de **type fini** s'il ex
 
 ---
 
+## Formule de Taylor
+
+Soit A un anneau intègre, $n \geq 1$ et $f \in A[X]$ de degré au plus $n$. Si $car(A) = 0$ ou $car(A) > n$, alors pour tout $a \in A$, on a l'égalité suivante dans $A[X]$ :
+$$
+f(X) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!} (X-a)^k
+$$
+
+Pour écrire cette formule, on a remarqué que $k! \mid f^{(k)}(a)$ dans $A$ pour tout $k \leq n$.
+
+---
+
+## Intégrité de $A[X]$
+
+Soit $A$ un anneau commutatif unitaire. On a l'équivalence entre les assertions suivantes :
+
+1. $A$ est intègre.
+2. $A[X]$ est intègre.
+3. $A[X_1, \ldots, X_n]$ est intègre pour tout $n \geq 1$.
+
+---
+
+## Irréductibles de $A[X]$
+
+Les irréductibles de $A[X]$ sont :
+1. Les irréductibles de $A$.
+2. Les polynômes $P \in A[X]$ primitifs de degré au moins 1 irréductibles dans $\operatorname{Frac}(A)[X]$.
+
+---
+
 ## Morphisme de Frobenius
 
 Soit $K$ un corps de caractéristique $p > 0$. Le morphisme de Frobenius est le morphisme d'anneaux $\text{Frob} : K \to K$ défini par $\text{Frob}(x) = x^p$.
@@ -1812,6 +1968,46 @@ Ce morphisme est injectif, car si $x^p = 0$, alors $x = 0$. S'il est surjectif, 
 Soit $K$ et $L$ deux corps. Un morphisme de corps est un morphisme d'anneaux $f : K \to L$.
 
 Un tel morphisme est injectif, car si $f(x) = 0$ pour un certain $x \in K$, alors $f(x)$ n'est pas inversible dans $L$, donc $x$ n'est pas inversible dans $K$, ce qui implique que $x = 0$.
+
+---
+
+## Polynôme homogène
+
+Soit $A$ un anneau commutatif unitaire. Un polynôme $P \in A[X_1, \ldots, X_n]$ est dit homogène de degré $d$ si tous ses monômes sont de degré total $d$.
+
+Ceci équivaut à :
+$$
+P(\lambda X_1, \ldots, \lambda X_n) = \lambda^d P(X_1, \ldots, X_n) \text{ dans } A[X_1, \ldots, X_n, \lambda]
+$$
+
+1. Tout polynôme $P \in A[X_1, \ldots, X_n]$ s'écrit de manière unique comme une somme finie de polynômes homogènes :
+$$
+P = \sum_{d \geq 0} P_d
+$$
+où $P_d \in A[X_1, \ldots, X_n]_d$.
+
+2. Pour $K$ un corps, l'ensemble des polynômes homogènes de degré $d$ dans $K[X_1, \ldots, X_n]$ est un sous-espace vectoriel de $K[X_1, \ldots, X_n]$ noté $K[X_1, \ldots, X_n]_d$. Il est de dimension $\binom{n+d-1}{d}$ sur $K$.
+
+---
+
+## Polynômes symétriques
+
+Soit $A$ un anneau commutatif unitaire. Un polynôme $P \in A[X_1, \ldots, X_n]$ est dit symétrique si pour tout $\sigma \in S_n$, on a :
+$$
+P(X_{\sigma(1)}, \ldots, X_{\sigma(n)}) = P(X_1, \ldots, X_n)
+$$
+
+On peut aussi les voir comme les points fixes de l'action de $S_n$ sur $A[X_1, \ldots, X_n]$ :
+
+$$
+\rho : S_n \to \text{Bij}(A[X_1, \ldots, X_n]), \quad \sigma \mapsto (P(X_1, \ldots, X_n) \mapsto P(X_{\sigma(1)}, \ldots, X_{\sigma(n)}))
+$$
+
+Structure : en définissant les polynômes élémentaires $e_k$ par :
+$$
+e_k(X_1, \ldots, X_n) = \sum_{1 \le i_1 < \ldots < i_k \leq n} X_{i_1} \cdots X_{i_k}
+$$
+on obtient que $A[X_1, \ldots, X_n]^{S_n} = A[e_1, \ldots, e_n]$.
 
 ---
 
@@ -1861,6 +2057,22 @@ Autrement dit $L \in \mathcal{P}(K)$ est un sous-corps de $K$ si :
 1. $1 \in L$
 2. $\forall x, y \in L, x - y \in L$
 3. $\forall x, y \in L^{\times}, x y^{-1} \in L$
+
+---
+
+## Structure des corps finis
+
+Un corps fini $\mathbb{F}_q$ de cardinal q est nécessairement de caractéristique p, où p est un nombre premier.
+
+On en déduit que $\mathbb{F}_q$ est un $\mathbb{F}_p$-espace vectoriel de dimension finie $n$, puis $q = p^n$. On écrit $\mathbb{F}_q = \mathbb{F}_{p^n}$.
+
+Un tel corps est nécessairement un corps de décomposition de $X^{p^n} - X$ sur $\mathbb{F}_p$. Il est donc unique à isomorphisme près.<br>
+
+De plus, un tel corps est nécessairement égal à  $\mathbb{F}_p[X]/(f)$, où $f$ est un polynôme irréductible de degré $n$ sur $\mathbb{F}_p$.
+
+De plus, pour tout premier $p$ et tout $n \geq 1$, il existe un corps fini $\mathbb{F}_{p^n}$ de cardinal $p^n$ : il suffit de considérer un corps de décomposition de $X^{p^n} - X$ sur $\mathbb{F}_p$ et de se rendre compte que les racines du polynômes forment elles-mêmes un corps grâce au morphisme de Frobenius $x \mapsto x^q$. Ainsi, on obtient un corps fini $\mathbb{F}_{p^n}$ de cardinal $p^n$.
+
+Pour $p$ premier et $n, m \geq 1$, $\mathbb{F}_{p^n} \subset \mathbb{F}_{p^m}$ si et seulement si $n$ divise $m$.
 
 ---
 
@@ -2083,37 +2295,6 @@ Le membre de gauche est la limite de la norme au carré du projeté orthogonal d
 
 ---
 
-## Inégalité de Hadamard
-
-Soit $A \in M_n(\mathbb{C})$. On écrit $A = (C_1, \ldots, C_n)$ où $C_i$ est la $i$-ème colonne de $A$. Alors on a l'inégalité suivante :
-
-$$
-|\det(A)| \leq \prod_{i=1}^{n} \|C_i\|_2
-$$
-
-<details>
-<summary>Idée de preuve</summary>
-
----
-
-1. Orthogonaliser les colonnes de $A$ par la méthode de Gram-Schmidt.
-
-On obtient des vecteurs colonnes orthogonaux $C_1', \ldots, C_n'$ avec $\|C_i'\|_2 \leq \|C_i\|_2$ pour tout $i$, car ce sont les projetés orthogonaux des colonnes originales.
-
-En effet : $C_i' = \pi_{F_i}(C_i)$ avec $F_i = \text{Vect}(C_1, \ldots, C_{i-1})^{\perp}$.
-
-$C_i = C_i - \pi_{F_i}(C_i) + \pi_{F_i}(C_i) \in F_i^{\perp} \oplus F_i$
-
-d'où $\|C_i\|_2^2 = \|C_i - \pi_{F_i}(C_i)\|_2^2 + \|\pi_{F_i}(C_i)\|_2^2 \geq \|C_i - \pi_{F_i}(C_i)\|_2^2 = \|C_i'\|_2^2$.
-
-2. Calculer le déterminant de la matrice orthogonalisée $A' = (C_1', \ldots, C_n')$ en passant par $A^*A$ :
-
-$|\det(A')| = \sqrt{\det(A^*A)} = \prod_{i=1}^{n} \|C_i'\|_2 \leq \prod_{i=1}^{n} \|C_i\|_2$ (déterminant d'une matrice diagonale)
-
-</details>
-
----
-
 ## Inégalité de Minkowski (espace préhilbertien)
 
 Soit $(E, \langle \cdot, \cdot \rangle)$ un espace préhilbertien. Pour tous $x, y \in E$ :
@@ -2126,9 +2307,9 @@ Avec égalité si et seulement si $x$ et $y$ sont colinéaires de même sens (po
 
 Soit $(E, \langle \cdot, \cdot \rangle)$ un espace euclidien, et $u : E \to E$ une application. On a l'équivalence entre :
 
-1. $$\forall x, y \in E, \langle u(x), u(y) \rangle = \langle x, y \rangle$$
-2. $$u \text{ est linéaire et } \forall x \in E, \|u(x)\| = \|x\|$$
-3. $$u(0) = 0 \text{ et } \forall x, y \in E, \|u(x) - u(y)\| = \|x - y\|$$
+1. $\forall x, y \in E, \langle u(x), u(y) \rangle = \langle x, y \rangle$
+2. $u \text{ est linéaire et } \forall x \in E, \|u(x)\| = \|x\|$
+3. $u(0) = 0 \text{ et } \forall x, y \in E, \|u(x) - u(y)\| = \|x - y\|$
 
 On dit que $u$ est une isométrie vectorielle, ou un automorphisme orthogonal.
 
@@ -2167,7 +2348,7 @@ Si $E$ est de dimension finie, on a l'égalité $F^{\perp} + G^{\perp} = (F \cap
 
 Un produit scalaire sur un espace vectoriel $E$ sur le corps $\mathbb{K}$ est une forme bilinéaire (ou sesquilinéraire si $\mathbb{K} = \mathbb{C}$) qui associe à chaque paire de vecteurs $(x, y) \in E \times E$ un scalaire $\langle x, y \rangle \in \mathbb{K}$, et qui satisfait les propriétés suivantes :
 
-1. **Bilinéaire/Sesquilinéaire** : $\langle \alpha x + y, z \rangle = \alpha \langle x, z \rangle + \langle y, z \rangle$ pour tous $x, y, z \in E$ et $\alpha \in \mathbb{K}$.
+1. **Bilinéaire/Sesquilinéaire** : $\langle \alpha x + y, z \rangle = \alpha \langle x, z \rangle + \langle y, z \rangle$ et $\langle x, \alpha y + z \rangle = \overline{\alpha} \langle x, y \rangle + \langle x, z \rangle$ pour tous $x, y, z \in E$ et $\alpha \in \mathbb{K}$.
 2. **Symétrique** : $\langle x, y \rangle = \overline{\langle y, x \rangle}$ pour tous $x, y \in E$.
 3. **Définie** : $\langle x, x \rangle = 0$ si et seulement si $x = 0$.
 4. **Positive** : $\langle x, x \rangle \geq 0$.
@@ -2614,6 +2795,28 @@ Soit $G$ un groupe et $X \subset G$. Le **sous-groupe engendré par $X$**, noté
 $$ \langle X \rangle = \bigcap_{\substack{H \le G \\ X \subset H}} H $$
 
 $$\langle X \rangle = \{x_1 \cdot x_2 \cdot \ldots \cdot x_n \mid n \in \mathbb{N}, x_i \in X \cup X^{-1}\}$$
+
+---
+
+## Structure de $(\mathbb{Z}/n\mathbb{Z})^{\times}$
+
+Soit $\alpha \geq 1$ entier. On étudie la structure du groupe multiplicatif $(\mathbb{Z}/n\mathbb{Z})^{\times}$ grâce au théorème des restes chinois.
+
+1. $(\mathbb{Z}/2^{\alpha}\mathbb{Z})^{\times} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2^{\alpha-2}\mathbb{Z}$ si $\alpha \geq 2$, et $(\mathbb{Z}/2\mathbb{Z})^{\times} \cong \{1\}$ si $\alpha = 1$.
+2. $(\mathbb{Z}/p^{\alpha}\mathbb{Z})^{\times} \cong \mathbb{Z}/(p-1)p^{\alpha-1}\mathbb{Z}$ si $p$ est impair.
+
+Ainsi, $(\mathbb{Z}/n\mathbb{Z})^{\times}$ est cyclique si et seulement si $n = 1, 2, 4, p^{\alpha}$ ou $2p^{\alpha}$ avec $p$ impair premier et $\alpha \geq 1$.
+
+<details>
+<summary>Idée de preuve</summary>
+
+---
+
+Pour $n = 2^{\alpha}$, on regarde l'ordre de 3, et on montre que c'est $2^{\alpha-2}$ si $\alpha \geq 3$. Puis on construit l'isomorphisme suivant : $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2^{\alpha-2}\mathbb{Z} \to (\mathbb{Z}/2^{\alpha}\mathbb{Z})^{\times}$, $(x, y) \mapsto -(1)^x3^y$.
+
+Pour $n = p^{\alpha}$ avec $p$ impair, on regarde l'ordre de $g$, un générateur de $(\mathbb{Z}/p\mathbb{Z})^{\times}$, et on montre que c'est un multiple de $(p-1)$, on en extrait un élément d'ordre $(p-1)$. Ensuite on montre que l'ordre de $1+p$ est $p^{\alpha-1}$. En prenant le produit de ces deux éléments, on obtient un élément d'ordre $(p-1)p^{\alpha-1}$, ce qui conclut.
+
+</details>
 
 ---
 

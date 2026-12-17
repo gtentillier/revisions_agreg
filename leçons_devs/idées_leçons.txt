@@ -2,3 +2,6 @@ ALgèbre linéaire :
 - théorème de la base incomplète en dimension infinie avec le lemme de zorn
 - application aux générateurs de An et SLn(K) : groupe dérivée de An et Sn sont An, et groupe dérivé de SLn(K) et GLn(K) sont SLn(K) (1ère colle MG)
 - application théorème du rang : inégalité de Sylvester (minoration du rang de f rond g par : rang de f + rang de g - dimension de l'espace de départ de f)
+
+Groupes / Corps / Géométrie :
+- Dans un corps fini K, avec a et b \in K^{\times}, l'équation ax^2 + bx^2 = c admet toujours au moins une solution (x,y) \in K^2 pour tout c \in K. De plus si K est de caractéristique 2, alors l'équation admet exactement |K| solutions.
