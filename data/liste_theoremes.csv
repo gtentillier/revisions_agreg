@@ -1485,8 +1485,8 @@ C'est-à-dire, si pour toute suite $(u_n) \in E^{\mathbb{N}}$, la condition $\su
 "208","Comparaison des normes en dimension finie","Topologie","Soit $E$ un espace vectoriel de dimension finie sur $\mathbb{K}$. Toutes les normes sur $E$ sont équivalentes.
 C'est-à-dire que pour toutes normes $\|\cdot\|_1$ et $\|\cdot\|_2$ sur $E$, il existe deux réels $\alpha, \beta > 0$ tels que :
 $$\forall x \in E, \quad \alpha \|x\|_1 \le \|x\|_2 \le \beta \|x\|_1$$"
-"209","Topologie d'un espace vectoriel de dimension finie","Topologie","1. Tout espace vectoriel normé de dimension finie est complet.
-2. Tout sous-espace vectoriel de dimension finie d'un espace vectoriel normé est fermé."
+"209","Topologie d'un $\mathbb{K}$-espace vectoriel normé, et d'un sous-espace de dimension finie","Topologie","1. Tout $\mathbb{K}$-espace vectoriel normé de dimension finie est complet.
+2. Tout sous-espace vectoriel de dimension finie d'un $\mathbb{K}$-espace vectoriel normé est fermé."
 "210","Théorème de Riesz","Topologie","Soit $(E, \|\cdot\|)$ un espace vectoriel normé sur $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$. La boule unité fermée $B^f(0,1)$ est compacte si et seulement si $E$ est de dimension finie."
 "211","Continuité d'une application linéaire entre deux espaces vectoriels normés","Topologie","Soient $E$ et $F$ deux espaces vectoriels normés sur le corps $\mathbb{K}$.<br>
 Une application linéaire $T : E \to F$ est **continue** si et seulement si elle est bornée, c'est-à-dire si et seulement si :
@@ -1515,7 +1515,7 @@ $$\|\tilde{T}\| = \|T\|$$"
 
 - $\text{Ker}(u^*) \cong (F/\text{Im}(u))^*$
 - $\text{Im}(u^*) \cong (E/\text{Ker}(u))^*  \cong \text{Im}(u)^*$"
-"218","Correspondance matricielle de l'application linéaire et de son dual","Algèbre linéaire","Soit $u \in \mathcal{L}(E,F)$ et soient $\mathcal{B} = (e_1, \ldots, e_n)$ et $\mathcal{C} = (f_1, \ldots, f_m)$ des bases respectives de $E$ et $F$. On note $\mathcal{B}^* = (e_1^*, \ldots, e_n^*)$ et $\mathcal{C}^* = (f_1^*, \ldots, f_m^*)$ les bases duales correspondantes. Alors, on a l'epression matricielle suivante pour l'application linéaire $u$ et son dual $u^*$ :
+"218","Correspondance matricielle de l'application linéaire et de son adjoint","Algèbre linéaire","Soit $u \in \mathcal{L}(E,F)$ et soient $\mathcal{B} = (e_1, \ldots, e_n)$ et $\mathcal{C} = (f_1, \ldots, f_m)$ des bases respectives de $E$ et $F$. On note $\mathcal{B}^* = (e_1^*, \ldots, e_n^*)$ et $\mathcal{C}^* = (f_1^*, \ldots, f_m^*)$ les bases duales correspondantes. Alors, on a l'epression matricielle suivante pour l'application linéaire $u$ et son dual $u^*$ :
 
 $$\text{Mat}_{\mathcal{C}^*, \mathcal{B}^*}(u^*) = \text{Mat}_{\mathcal{B}, \mathcal{C}}(u)^T$$"
 "219","Rang de la transposée","Algèbre linéaire","Soit $u \in \mathcal{L}(E,F)$. Alors, on a l'égalité suivante entre le rang de l'application linéaire et le rang de sa transposée :

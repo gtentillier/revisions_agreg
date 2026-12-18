@@ -115,7 +115,7 @@ $$C_2(u) = \mathbb{K}[u]$$
 
 ---
 
-## Correspondance matricielle de l'application linéaire et de son dual
+## Correspondance matricielle de l'application linéaire et de son adjoint
 
 Soit $u \in \mathcal{L}(E,F)$ et soient $\mathcal{B} = (e_1, \ldots, e_n)$ et $\mathcal{C} = (f_1, \ldots, f_m)$ des bases respectives de $E$ et $F$. On note $\mathcal{B}^* = (e_1^*, \ldots, e_n^*)$ et $\mathcal{C}^* = (f_1^*, \ldots, f_m^*)$ les bases duales correspondantes. Alors, on a l'epression matricielle suivante pour l'application linéaire $u$ et son dual $u^*$ :
 
@@ -4099,10 +4099,10 @@ Soit $E$ un ensemble et $\mathcal{T} \subset \mathcal{P}(E)$ une famille de part
 
 ---
 
-## Topologie d'un espace vectoriel de dimension finie
+## Topologie d'un $\mathbb{K}$-espace vectoriel normé, et d'un sous-espace de dimension finie
 
-1. Tout espace vectoriel normé de dimension finie est complet.
-2. Tout sous-espace vectoriel de dimension finie d'un espace vectoriel normé est fermé.
+1. Tout $\mathbb{K}$-espace vectoriel normé de dimension finie est complet.
+2. Tout sous-espace vectoriel de dimension finie d'un $\mathbb{K}$-espace vectoriel normé est fermé.
 
 ---
 
